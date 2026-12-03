@@ -1,0 +1,97 @@
+\subsection{Trace-timed snapshot replay}
+
+Table~\ref{tab:replaytotal} includes recompilation after each snapshot change. At 1,024 queries per epoch, the epoch counts in which Approx-Index beat memoized warm dual on service time were zipf 0/12, repeat 0/12, local 12/12, monotone 12/12. At that horizon, the total audit times for Approx-Index, Exact-DP and memoized dual were 1.591, 1.545 and 2.386 s for the local stream and 1.527, 1.480 and 2.816 s for the monotone stream. Fig.~\ref{fig:replay} shows how the comparison changes with query density. Table~\ref{tab:replaysustained} records sustained service crossovers and Table~\ref{tab:replayaudit} includes independent checking. Frequent duplicate budgets favor memoization because each budget pair incurs a solve only on its first visit in a snapshot.
+
+\begin{figure*}[!tp]\centering\includegraphics[width=.97\textwidth]{paper_figures/fig_replay.pdf}\caption{PAI timeline and the fraction of replayed epochs with faster service than memoized warm dual. Stream densities are experimental query counts per five-minute snapshot. The right axis uses a logarithmic horizontal scale.}\label{fig:replay}\end{figure*}
+
+\begin{table*}[!tp]
+\caption{Paired service comparisons against memoized warm dual at \(P=32\). Time ratios sum epoch medians with one compilation charged per snapshot. Crossover means remain conditional on successful crossings. The 95\% intervals are descriptive epoch-bootstrap intervals for this window.}\label{tab:replaysustained}\centering\scriptsize
+\begin{tabular}{@{}lrrrrrrrrr@{}}\toprule
+Method & Stream & Epochs & \(Q=32\) & \(Q=128\) & \(Q=1024\) & Faster (\%) & No \(Q^*\) & Mean [Q1, Q3] & 95\% CI \\\midrule
+Approx-Index & Zipf & 12 & 1.43 & 1.34 & 2.36 & 0 & 60/60 & -- & -- \\
+Approx-Index & Repeat & 12 & 1.65 & 1.67 & 3.12 & 0 & 60/60 & -- & -- \\
+Approx-Index & Local & 12 & 0.95 & 0.48 & 0.21 & 100 & 0/60 & 137.7 [12, 210] & [82.6, 191.6] \\
+Approx-Index & Monotone & 12 & 0.99 & 0.45 & 0.14 & 100 & 0/60 & 22.1 [7, 34] & [17.6, 26.0] \\
+Exact-DP & Zipf & 12 & 1.16 & 1.09 & 1.93 & 0 & 60/60 & -- & -- \\
+Exact-DP & Repeat & 12 & 1.35 & 1.36 & 2.54 & 0 & 60/60 & -- & -- \\
+Exact-DP & Local & 12 & 0.78 & 0.39 & 0.17 & 100 & 0/60 & 67.0 [8, 110] & [39.4, 91.8] \\
+Exact-DP & Monotone & 12 & 0.81 & 0.36 & 0.11 & 100 & 0/60 & 8.2 [4, 7] & [5.3, 11.5] \\
+\bottomrule\end{tabular}\end{table*}
+
+
+\begin{table*}[!tp]
+\caption{Cumulative audit time in seconds over complete replay epochs at \(P=32\). Every horizon starts with an empty cache and charges each snapshot build.}\label{tab:replaytotal}\centering\scriptsize
+\begin{tabular}{@{}lrrrrrrrr@{}}\toprule
+Method & Stream & Epochs & 32 & 64 & 128 & 256 & 512 & 1024 \\\midrule
+Approx-Index & Zipf & 12 & 0.122 & 0.169 & 0.260 & 0.443 & 0.824 & 1.574 \\
+Memoized dual & Zipf & 12 & 0.098 & 0.149 & 0.237 & 0.417 & 0.762 & 1.444 \\
+Approx-Index & Repeat & 12 & 0.122 & 0.170 & 0.262 & 0.448 & 0.826 & 1.574 \\
+Memoized dual & Repeat & 12 & 0.091 & 0.139 & 0.224 & 0.402 & 0.752 & 1.438 \\
+Approx-Index & Local & 12 & 0.123 & 0.170 & 0.263 & 0.452 & 0.831 & 1.591 \\
+Memoized dual & Local & 12 & 0.127 & 0.209 & 0.366 & 0.703 & 1.299 & 2.386 \\
+Approx-Index & Monotone & 12 & 0.090 & 0.105 & 0.144 & 0.247 & 0.559 & 1.527 \\
+Memoized dual & Monotone & 12 & 0.091 & 0.143 & 0.259 & 0.516 & 1.135 & 2.816 \\
+Exact-DP & Zipf & 12 & 0.108 & 0.153 & 0.242 & 0.430 & 0.797 & 1.527 \\
+Exact-DP & Repeat & 12 & 0.107 & 0.153 & 0.245 & 0.439 & 0.809 & 1.544 \\
+Exact-DP & Local & 12 & 0.107 & 0.154 & 0.247 & 0.434 & 0.805 & 1.545 \\
+Exact-DP & Monotone & 12 & 0.075 & 0.090 & 0.129 & 0.229 & 0.538 & 1.480 \\
+Warm dual & Zipf & 12 & 0.121 & 0.204 & 0.357 & 0.691 & 1.345 & 2.655 \\
+Warm dual & Repeat & 12 & 0.106 & 0.176 & 0.310 & 0.599 & 1.144 & 2.225 \\
+Warm dual & Local & 12 & 0.121 & 0.202 & 0.366 & 0.719 & 1.394 & 2.774 \\
+Warm dual & Monotone & 12 & 0.088 & 0.141 & 0.257 & 0.513 & 1.129 & 2.804 \\
+MMKP & Zipf & 12 & 0.103 & 0.168 & 0.297 & 0.566 & 1.092 & 2.139 \\
+MMKP & Repeat & 12 & 0.102 & 0.167 & 0.297 & 0.571 & 1.101 & 2.149 \\
+MMKP & Local & 12 & 0.103 & 0.169 & 0.300 & 0.569 & 1.095 & 2.151 \\
+MMKP & Monotone & 12 & 0.075 & 0.111 & 0.193 & 0.380 & 0.848 & 2.085 \\
+Path MILP & Zipf & 12 & 4.663 & 9.152 & 17.183 & 34.440 & 68.890 & 138.109 \\
+Path MILP & Repeat & 12 & 4.190 & 8.164 & 16.331 & 32.699 & 65.406 & 130.889 \\
+Path MILP & Local & 12 & 4.625 & 9.162 & 18.462 & 38.004 & 76.221 & 150.853 \\
+Path MILP & Monotone & 12 & 2.644 & 5.314 & 10.826 & 22.949 & 54.351 & 142.410 \\
+\bottomrule\end{tabular}\end{table*}
+
+
+\begin{table*}[!tp]
+\caption{Audit-path crossovers against memoized warm dual at \(P=32\). Means and epoch-bootstrap intervals condition on successful crossings.}\label{tab:replayaudit}\centering\scriptsize
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Method & Stream & Epochs & No \(Q^*\) & Mean & Q1--Q3 & 95\% CI \\\midrule
+Approx-Index & Zipf & 12 & 48/60 & 225.2 & 206--240 & 209.2--243.0 \\
+Approx-Index & Repeat & 12 & 36/60 & 257.3 & 225--321 & 194.2--315.9 \\
+Approx-Index & Local & 12 & 6/60 & 132.3 & 11--211 & 78.4--193.6 \\
+Approx-Index & Monotone & 12 & 0/60 & 62.8 & 7--34 & 19.5--119.4 \\
+Exact-DP & Zipf & 12 & 60/60 & -- & -- & -- \\
+Exact-DP & Repeat & 12 & 60/60 & -- & -- & -- \\
+Exact-DP & Local & 12 & 0/60 & 73.5 & 7--108 & 42.3--102.0 \\
+Exact-DP & Monotone & 12 & 0/60 & 12.2 & 3--8 & 6.7--18.5 \\
+\bottomrule\end{tabular}\end{table*}
+
+
+\begin{table*}[!tp]
+\caption{Replay solution quality at \(P=32\). Max gap includes every checked query with an exact reference.}\label{tab:replayquality}\centering\scriptsize
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Method & Runs & Max gap (\%) & No incumbent & Valid zero \\\midrule
+Exact-DP & 60 & 0.000 & 0 & 0 \\
+Approx-Index & 60 & 0.704 & 0 & 0 \\
+Memoized dual & 60 & 20.690 & 0 & 0 \\
+Warm dual & 60 & 20.690 & 0 & 0 \\
+MMKP & 60 & 18.421 & 0 & 0 \\
+Path MILP & 60 & 10.526 & 0 & 0 \\
+\bottomrule\end{tabular}\end{table*}
+
+
+\begin{table*}[!tp]
+\caption{Epoch inputs before placement feasibility checks. Each run uses \(P=32\), \(b=4\), 5\% tolerance, and up to 1,024 requests per stream. Cohort changes count the symmetric difference from the preceding epoch.}\label{tab:replayinventory}\centering\scriptsize
+\begin{tabular}{@{}lrrrrrrrrr@{}}\toprule
+Epoch & Active & Selected & Options & Resources & Max local & \(U\) & \(\bar K\) & \(\bar B\) & Changes \\\midrule
+1 & 734 & 96 & 192 & 352 & 5 & 155 & 96 & 2081 & 96 \\
+2 & 739 & 96 & 192 & 352 & 5 & 155 & 96 & 2078 & 10 \\
+3 & 802 & 96 & 192 & 352 & 5 & 143 & 96 & 1509 & 52 \\
+4 & 830 & 96 & 192 & 352 & 5 & 152 & 96 & 1469 & 22 \\
+5 & 787 & 96 & 192 & 352 & 5 & 152 & 96 & 1749 & 16 \\
+6 & 730 & 96 & 192 & 352 & 5 & 152 & 96 & 1675 & 18 \\
+7 & 902 & 96 & 192 & 352 & 5 & 143 & 96 & 1281 & 60 \\
+8 & 712 & 96 & 192 & 352 & 5 & 164 & 96 & 1759 & 56 \\
+9 & 764 & 96 & 192 & 352 & 5 & 164 & 96 & 1605 & 22 \\
+10 & 754 & 96 & 192 & 352 & 5 & 155 & 96 & 1672 & 26 \\
+11 & 743 & 96 & 192 & 352 & 5 & 158 & 96 & 1586 & 20 \\
+12 & 710 & 96 & 192 & 352 & 5 & 167 & 96 & 1873 & 22 \\
+\bottomrule\end{tabular}\end{table*}

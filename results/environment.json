@@ -1,0 +1,17 @@
+{
+  "platform": "Linux-5.15.0-204-generic-x86_64-with-glibc2.35",
+  "python": "3.14.6 (main, Aug  4 2026, 18:27:20) [Clang 22.1.3 ]",
+  "physical_cores": 32,
+  "logical_cpus": 64,
+  "total_memory_bytes": 130653921280,
+  "cpu_model": "Intel Xeon 6982P-C",
+  "packages": {
+    "numpy": "2.4.6",
+    "scipy": "1.18.0",
+    "numba": "0.65.1",
+    "tbb": "2023.2.0",
+    "highspy": "1.16.0",
+    "psutil": "7.2.2",
+    "matplotlib": "3.11.0"
+  }
+}

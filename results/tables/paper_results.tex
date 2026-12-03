@@ -1,0 +1,565 @@
+\subsection{Coverage and controlled comparisons}
+
+The archive contains \RecordedRuns{} of \FrozenRuns{} planned runs, with \CheckedPlans{} independently rechecked allocations. We observed zero feasibility violations. Capacity and duration guards account for \GuardedRuns{} runs, and \FailedRuns{} runs reported a worker error.
+
+The full-index oracle adds \WholeExact{} comparisons to exhaustive exact objectives and \WholePaired{} comparisons of interval and pointwise witnesses. It also exercises the 32-bit predecessor-ID branch.
+
+On Corr120, the sliding-window control gives a \WindowCorr\(\times\) build speedup over packed pointwise transitions.
+
+On Corr40, the sliding-window control gives a \WindowCorrForty\(\times\) build speedup over packed pointwise transitions.
+
+Using intervals on Corr120 gives a \IntervalCorr\(\times\) construction speedup at the same tolerance.
+
+Using intervals on Weak40 gives a \IntervalWeak\(\times\) construction speedup at the same tolerance.
+
+On Ultra80, Exact-DP materializes \UltraExactCore{} GiB of logical arrays. Its retained structure is \UltraCoreRatio{} times larger than the approximate index. The ratio of their sampled peak RSS medians is \UltraRssRatio{}.
+
+\begin{figure*}[!tp]\centering\includegraphics[width=.96\textwidth]{paper_figures/fig_memory.pdf}\caption{Controlled memory and time at $P=1$. Open hatched bars show guarded projections. Missing bars include configurations reaching the 22 s sparse or checkpoint guard. Both axes with power-of-ten ticks are logarithmic. Panel (b) uses sampled peak RSS for all methods.}\label{fig:memory}\end{figure*}
+
+\subsection{Unified memory and time}
+
+Table~\ref{tab:memory} reports the measurement groups.
+
+\begin{table*}[!tp]
+\centering
+\caption{Compression and construction at $P=1$. Values are median [Q1, Q3] for times, with medians for memory. Asterisks mark preflight projections.}
+\label{tab:memory}
+\scriptsize
+
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrr@{}}
+\toprule
+Snapshot & Method & Runs & Build (ms) & Audit total (ms) & Logical structure (MiB) & Peak RSS (MiB) \\
+\midrule
+Regions40 & Checkpoint & 5/5 & 7.81 [7.77, 7.88] & 160.97 [160.93, 161.11] & 0.54 & 206.50 \\
+Regions40 & Column MILP & 5/5 & 3.06 [3.05, 3.08] & 515.42 [515.21, 515.53] & 0.03 & 210.39 \\
+Regions40 & Warm dual & 5/5 & 2.27 [2.26, 2.27] & 14.08 [14.06, 14.34] & 0.01 & 206.55 \\
+Regions40 & Approx-Index & 5/5 & 18.24 [18.19, 18.26] & 28.06 [27.94, 28.08] & 0.17 & 274.61 \\
+Regions40 & Full grid & 5/5 & 29.37 [29.30, 29.45] & 39.27 [39.19, 39.35] & 25.99 & 225.86 \\
+Regions40 & Path MILP & 5/5 & 1.63 [1.59, 1.64] & 474.09 [474.01, 474.43] & -- & 164.26 \\
+Regions40 & Sparse exact & 5/5 & 108.64 [108.46, 108.81] & 118.38 [118.19, 118.51] & 0.73 & 207.01 \\
+Regions40 & Exact-DP & 5/5 & 10.04 [10.01, 10.07] & 19.91 [19.79, 23.20] & 0.99 & 216.51 \\
+\midrule
+Stress40 & Checkpoint & 5/5 & 98.06 [97.57, 98.76] & 1816.77 [1815.22, 1816.91] & 7.01 & 222.50 \\
+Stress40 & Column MILP & 5/5 & 3.60 [3.58, 3.61] & 885.23 [885.16, 885.62] & 0.03 & 212.30 \\
+Stress40 & Warm dual & 5/5 & 2.69 [2.66, 2.70] & 17.46 [17.40, 17.51] & 0.01 & 206.42 \\
+Stress40 & Approx-Index & 5/5 & 98.65 [98.61, 98.68] & 109.33 [109.26, 109.37] & 0.28 & 278.48 \\
+Stress40 & Full grid & 0/5 & -- & -- & 31030.35* & -- \\
+Stress40 & Path MILP & 5/5 & 1.81 [1.77, 1.82] & 778.77 [777.99, 780.49] & -- & 168.42 \\
+Stress40 & Sparse exact & 5/5 & 1933.68 [1932.95, 1944.77] & 1944.44 [1943.76, 1955.74] & 10.33 & 219.32 \\
+Stress40 & Exact-DP & 5/5 & 99.40 [99.15, 99.42] & 113.38 [110.49, 113.39] & 13.97 & 233.54 \\
+\midrule
+Stress80 & Checkpoint & 5/5 & 758.79 [757.93, 759.04] & 16033.70 [16000.94, 16034.58] & 28.98 & 298.80 \\
+Stress80 & Column MILP & 5/5 & 6.32 [6.27, 6.36] & 1015.41 [1015.21, 1015.42] & 0.07 & 212.86 \\
+Stress80 & Warm dual & 5/5 & 5.11 [5.10, 5.13] & 43.06 [42.04, 43.11] & 0.03 & 207.56 \\
+Stress80 & Approx-Index & 5/5 & 871.15 [871.02, 871.37] & 896.01 [895.88, 896.98] & 1.74 & 289.97 \\
+Stress80 & Full grid & 0/5 & -- & -- & 242136.12* & -- \\
+Stress80 & Path MILP & 5/5 & 4.91 [4.76, 4.94] & 1018.92 [1017.34, 1019.18] & -- & 167.86 \\
+Stress80 & Sparse exact & 0/5 & -- & -- & -- & -- \\
+Stress80 & Exact-DP & 5/5 & 752.57 [750.31, 752.85] & 777.12 [776.68, 777.50] & 87.19 & 336.40 \\
+\midrule
+Ultra80 & Checkpoint & 0/5 & -- & -- & -- & -- \\
+Ultra80 & Column MILP & 5/5 & 13.62 [13.58, 14.38] & 1051.45 [1050.29, 1052.04] & 0.07 & 212.99 \\
+Ultra80 & Warm dual & 5/5 & 12.22 [11.95, 12.24] & 48.92 [48.69, 49.04] & 0.03 & 207.49 \\
+Ultra80 & Approx-Index & 5/5 & 945.22 [945.17, 945.85] & 970.46 [970.13, 970.55] & 1.85 & 293.04 \\
+Ultra80 & Full grid & 0/5 & -- & -- & 212149.70* & -- \\
+Ultra80 & Path MILP & 5/5 & 4.83 [4.80, 4.85] & 1073.16 [1073.13, 1073.35] & -- & 166.45 \\
+Ultra80 & Sparse exact & 0/5 & -- & -- & -- & -- \\
+Ultra80 & Exact-DP & 5/5 & 81840.71 [81703.45, 81850.27] & 81865.80 [81732.06, 81874.82] & 8104.90 & 7280.53 \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+
+\subsection{Dense transition ablations}
+
+Table~\ref{tab:dense} reports the measurement groups.
+
+On Corr40, cropping reduces logical storage from \CorrFortyFullGridBytes{} to \CorrFortyCroppedGridBytes{} MiB and build time from \CorrFortyFullGridTime{} to \CorrFortyCroppedGridTime{} ms. Packing reduces storage further to \CorrFortyPackedGridBytes{} MiB, with build time \CorrFortyPackedGridTime{} ms. Sliding windows keep the packed layout and reduce build time to \CorrFortyWindowGridTime{} ms.
+
+\begin{table*}[!tp]
+\centering
+\caption{Exact-DP kernel ablation at $P=32$. Full grid, cropping, packing and sliding windows add one optimization at a time.}
+\label{tab:dense}
+\scriptsize
+
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrr@{}}
+\toprule
+Snapshot & Method & Runs & Build (ms) & Audit (ms) & Logical structure (MiB) & RSS (MiB) \\
+\midrule
+Corr120 & Cropped grid & 5/5 & 2619.93 [2618.36, 2621.81] & 2669.85 [2668.27, 2671.45] & 2335.58 & 1300.76 \\
+Corr120 & Full grid & 5/5 & 6287.66 [6286.56, 6314.19] & 6337.85 [6335.48, 6364.67] & 6545.06 & 1310.96 \\
+Corr120 & Packed & 5/5 & 2611.99 [2610.22, 2613.63] & 2662.14 [2659.14, 2664.75] & 949.71 & 839.10 \\
+Corr120 & Exact-DP & 5/5 & 1607.99 [1607.92, 1609.56] & 1657.33 [1656.78, 1658.34] & 949.71 & 834.61 \\
+\midrule
+Corr40 & Cropped grid & 5/5 & 131.08 [129.90, 131.31] & 146.30 [144.90, 146.44] & 93.76 & 267.13 \\
+Corr40 & Full grid & 5/5 & 212.81 [209.27, 219.91] & 227.82 [224.38, 234.60] & 249.30 & 276.38 \\
+Corr40 & Packed & 5/5 & 132.94 [132.87, 135.31] & 148.34 [147.85, 150.46] & 44.03 & 249.54 \\
+Corr40 & Exact-DP & 5/5 & 89.47 [89.08, 90.14] & 104.66 [104.33, 105.03] & 44.03 & 246.15 \\
+\midrule
+Regions40 & Cropped grid & 5/5 & 9.79 [9.65, 9.87] & 19.61 [19.50, 19.61] & 4.14 & 208.49 \\
+Regions40 & Full grid & 5/5 & 12.37 [12.27, 12.89] & 22.27 [22.10, 22.73] & 25.99 & 215.88 \\
+Regions40 & Packed & 5/5 & 10.58 [10.22, 11.30] & 20.40 [20.09, 21.16] & 0.99 & 208.68 \\
+Regions40 & Exact-DP & 5/5 & 9.73 [9.72, 9.84] & 19.58 [19.48, 19.71] & 0.99 & 208.23 \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+
+\subsection{Interval kernel and sparse control}
+
+Table~\ref{tab:interval} reports the measurement groups.
+
+For Ultra80, pointwise and interval construction take \PointUltra{} and \RunsUltra{} s, respectively.
+
+For Corr40, pointwise and interval construction take \PointCorrSmall{} and \RunsCorrSmall{} s, respectively.
+
+The generic sparse control completes on Weak40 and reaches the construction guard on all repeats of Corr40, Corr120 and Ultra80.
+
+\begin{table*}[!tp]
+\centering
+\caption{Pointwise, interval and generic sparse controls at $P=32$. Coverage is the share of local labels in runs of length at least two. Run lengths are Q1, median, Q3 and maximum.}
+\label{tab:interval}
+\scriptsize
+
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrrrr@{}}
+\toprule
+Snapshot & Method & Runs & Build (ms) & Audit (ms) & Logical structure (MiB) & RSS (MiB) & Cover (\%) & Run length \\
+\midrule
+Corr120 & Approx-Index & 5/5 & 928.94 [928.35, 937.80] & 983.42 [983.34, 992.34] & 97.33 & 547.83 & 92.7 & 2/4/16/87 \\
+Corr120 & Point trim & 5/5 & 3816.17 [3803.50, 3822.66] & 3870.86 [3858.48, 3877.68] & 97.33 & 538.91 & 92.7 & 2/4/16/87 \\
+Corr120 & Sparse exact & 0/5 & -- & -- & -- & -- & -- & -- \\
+\midrule
+Corr40 & Approx-Index & 5/5 & 98.70 [98.56, 98.77] & 114.45 [114.30, 114.55] & 1.29 & 317.62 & 93.6 & 2/4/21/61 \\
+Corr40 & Point trim & 5/5 & 120.98 [120.86, 121.10] & 136.62 [136.51, 137.15] & 1.29 & 318.38 & 93.6 & 2/4/21/61 \\
+Corr40 & Sparse exact & 0/5 & -- & -- & -- & -- & -- & -- \\
+\midrule
+Ultra80 & Approx-Index & 5/5 & 114.97 [114.51, 116.64] & 140.71 [139.80, 142.47] & 1.85 & 360.79 & 0.0 & -- \\
+Ultra80 & Point trim & 5/5 & 115.79 [114.98, 116.00] & 141.19 [140.56, 141.86] & 1.85 & 359.96 & 0.0 & -- \\
+Ultra80 & Sparse exact & 0/5 & -- & -- & -- & -- & -- & -- \\
+\midrule
+Weak40 & Approx-Index & 5/5 & 28.23 [28.20, 28.35] & 41.24 [41.03, 41.26] & 0.09 & 313.25 & 0.2 & 2/2/2/2 \\
+Weak40 & Point trim & 5/5 & 28.30 [28.15, 28.48] & 41.11 [41.10, 41.43] & 0.09 & 312.61 & 0.2 & 2/2/2/2 \\
+Weak40 & Sparse exact & 5/5 & 1070.04 [1069.57, 1070.44] & 1082.68 [1082.47, 1083.25] & 2.81 & 209.62 & 0.2 & 2/2/2/2 \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+
+\subsection{Tree geometry and trimming}
+
+On Corr120, balanced merging retains roughly 84,000 labels at its largest node but takes 12.1 s to build. Near the root, two large child tables must be combined. Per-node blocks keep each right child small and compile in about 0.93 s. Periodic trimming can cut final index size while increasing peak labels because exact states accumulate between trims.
+
+The balanced and chain controls also trim at the leaves. The block and periodic parameter sweeps keep the block subtrees exact, so they change where the error allowance is spent.
+
+\begin{table*}[!tp]
+\centering
+\caption{Topology controls at $P=32$. The balanced and sequential controls mark every node. The block and periodic controls use exact blocks. Label counts report the root, the largest retained node and the largest exact node.}
+\label{tab:topology}
+\scriptsize
+\setlength{\tabcolsep}{5.5pt}
+
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrrrrr@{}}
+\toprule
+Snapshot & Method & Runs & Build (ms) & Audit (ms) & \shortstack{Logical\\structure (MiB)} & RSS (MiB) & Root & Peak & Exact max \\
+\midrule
+Corr120 & Block 1 & 5/5 & 3570.86 [3513.65, 3572.98] & 3626.34 [3568.07, 3627.86] & 600.03 & 1130.86 & 550,747 & 4,353,105 & 4,353,105 \\
+Corr120 & Block 2 & 5/5 & 1869.50 [1852.56, 1883.63] & 1925.86 [1907.24, 1939.07] & 274.18 & 838.25 & 293,018 & 4,245,648 & 4,245,648 \\
+Corr120 & Block 4 & 5/5 & 1102.58 [1100.74, 1105.41] & 1156.64 [1155.11, 1160.04] & 123.80 & 679.82 & 152,661 & 4,015,493 & 4,015,493 \\
+Corr120 & Block 8 & 5/5 & 3496.42 [3494.95, 3501.90] & 3549.31 [3548.02, 3554.67] & 48.07 & 597.05 & 73,668 & 4,022,532 & 4,022,532 \\
+Corr120 & Balanced & 5/5 & 12064.96 [12064.89, 12075.46] & 12175.18 [12172.02, 12189.02] & 2.85 & 319.12 & 83,591 & 83,591 & 0 \\
+Corr120 & Chain & 5/5 & 2097.88 [2085.67, 2112.49] & 2153.37 [2141.13, 2168.06] & 324.83 & 853.83 & 1,003,675 & 1,003,675 & 0 \\
+Corr120 & Period 1 & 5/5 & 895.67 [895.56, 913.95] & 949.99 [948.93, 967.38] & 94.57 & 551.77 & 542,722 & 542,722 & 1,918 \\
+Corr120 & Period 3 & 5/5 & 2213.97 [2188.92, 2215.80] & 2270.32 [2243.05, 2270.87] & 349.90 & 952.39 & 200,554 & 4,376,676 & 4,376,676 \\
+Corr120 & Period 4 & 5/5 & 2434.67 [2432.53, 2434.86] & 2488.79 [2486.95, 2489.13] & 388.00 & 1046.82 & 152,707 & 4,387,773 & 4,387,773 \\
+\midrule
+Ultra80 & Block 1 & 5/5 & 1676.93 [1675.36, 1680.89] & 1702.63 [1701.46, 1706.87] & 13.86 & 504.60 & 61,268 & 123,256 & 123,256 \\
+Ultra80 & Block 2 & 5/5 & 992.44 [985.69, 992.64] & 1018.66 [1011.47, 1019.12] & 5.80 & 520.81 & 32,656 & 141,458 & 141,458 \\
+Ultra80 & Block 4 & 5/5 & 647.00 [646.72, 647.89] & 672.92 [672.75, 673.74] & 3.31 & 521.93 & 16,894 & 194,087 & 194,087 \\
+Ultra80 & Block 8 & 5/5 & 3205.15 [3205.11, 3206.83] & 3231.02 [3230.82, 3232.81] & 1.96 & 508.57 & 8,709 & 208,910 & 208,910 \\
+Ultra80 & Balanced & 5/5 & 400.32 [400.11, 400.55] & 428.72 [427.98, 428.97] & 0.42 & 309.11 & 13,628 & 13,628 & 0 \\
+Ultra80 & Chain & 5/5 & 454.95 [452.25, 463.81] & 480.86 [478.63, 489.64] & 21.20 & 410.27 & 111,061 & 112,487 & 0 \\
+Ultra80 & Period 1 & 5/5 & 178.71 [177.09, 179.27] & 204.19 [203.20, 205.10] & 5.14 & 379.60 & 60,488 & 60,488 & 134 \\
+Ultra80 & Period 3 & 5/5 & 1513.91 [1512.68, 1516.62] & 1539.97 [1538.62, 1542.41] & 8.40 & 546.68 & 21,649 & 199,571 & 199,571 \\
+Ultra80 & Period 4 & 5/5 & 1727.72 [1725.42, 1730.62] & 1753.63 [1751.05, 1756.79] & 10.23 & 529.54 & 16,945 & 245,844 & 245,844 \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+
+\begin{figure*}[!tp]\centering\includegraphics[width=.96\textwidth]{paper_figures/fig_topology.pdf}\caption{Topology and periodic trimming. The block sweep fixes period two and the period sweep fixes block size two.}\label{fig:topology}\end{figure*}
+
+\subsection{Independent scale perturbations}
+
+Table~\ref{tab:size} separates input perturbations. Restricting each task to one route cuts the largest local frontier from 509 to 7 labels while increasing the largest retained merge node from 36,479 to 107,647 labels. Local frontier size alone does not explain this outcome. The restriction changes the combinations available across components and which of their cost--utility pairs survive dominance. These measurements leave the individual contributions of changed run lengths and dominance unresolved.
+
+\begin{table*}[!tp]
+\centering
+\caption{Independent input sensitivity at $P=32$.}
+\label{tab:size}
+\scriptsize
+
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrrrr@{}}
+\toprule
+Snapshot & Method & Runs & Build (ms) & Audit (ms) & Logical structure (MiB) & RSS (MiB) & Max local & Max node \\
+\midrule
+Corr40 & Approx-Index & 5/5 & 98.76 [98.76, 98.85] & 114.29 [114.28, 114.42] & 1.29 & 317.87 & 509 & 36,479 \\
+\midrule
+Triple utility & Approx-Index & 5/5 & 152.50 [152.18, 152.81] & 168.03 [167.84, 168.72] & 1.37 & 321.70 & 509 & 38,110 \\
+\midrule
+Half cost limit & Approx-Index & 5/5 & 88.95 [88.80, 89.09] & 104.10 [103.72, 104.24] & 1.06 & 316.64 & 509 & 25,489 \\
+\midrule
+Half permit limit & Approx-Index & 5/5 & 90.24 [89.92, 90.25] & 102.60 [102.36, 102.61] & 1.04 & 315.95 & 509 & 24,607 \\
+\midrule
+One route per task & Approx-Index & 5/5 & 114.64 [114.23, 115.85] & 132.16 [131.82, 133.50] & 10.63 & 339.72 & 7 & 107,647 \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+
+\subsection{Parallel construction}
+
+Table~\ref{tab:scaling} reports the measurement groups.
+
+Worker active spans are wall-clock intervals. Waiting is the gap between a group's finish and the final completion in that dispatch. The residual includes scheduling and barrier overhead. Post-A includes serial sorting for the contiguous and LPT-only controls.
+
+Corr120 reaches \CorrPhysicalSpeedup{}-fold build speedup on 32 visible physical cores and \CorrLogicalSpeedup{}-fold with 64 logical processors.
+
+At 32 threads the log-scale proxy correlation is \CorrProxy{}. Median active time and the median wait proxy are \CorrActive{} and \CorrWait{} ms per group, respectively.
+
+On the common Corr120 budget sequence at 32 threads, median audit totals in seconds are Approx-Index \CorrSixIndex{}, Warm dual \CorrSixDual{}, MMKP \CorrSixMMKP{}, Column MILP \CorrSixColumn{}.
+
+Fig.~\ref{fig:platform} compares within-platform strong scaling. Each panel divides by its measured single-thread baseline.
+
+\begin{table*}[!tp]
+\centering
+\caption{Strong scaling and per-group wall-clock instrumentation. Wait is time to last group completion. Proxy is log-scale correlation of estimated pair count and active time.}
+\label{tab:scaling}
+\scriptsize
+
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrrrrrr@{}}
+\toprule
+Snapshot & Method & P & Build (ms) & Speedup & Post-A (ms) & Active (ms) & Sort (ms) & Wait (ms) & Overhead (ms) & Proxy \\
+\midrule
+Corr120 & Approx-Index & 1 & 13331.46 [13317.69, 13344.08] & 1.00 & 295.36 & 214.345 & 4.004 & 0.000 & 0.243 & 0.983 \\
+Corr120 & Approx-Index & 2 & 6937.63 [6932.79, 6938.63] & 1.92 & 285.87 & 108.781 & 2.089 & 0.001 & 0.272 & 0.982 \\
+Corr120 & Approx-Index & 4 & 3749.25 [3741.11, 3755.62] & 3.56 & 286.90 & 54.460 & 1.059 & 0.796 & 0.299 & 0.980 \\
+Corr120 & Approx-Index & 8 & 2149.15 [2142.69, 2152.69] & 6.20 & 284.63 & 27.343 & 0.521 & 0.955 & 0.316 & 0.976 \\
+Corr120 & Approx-Index & 16 & 1343.34 [1341.35, 1343.78] & 9.92 & 295.26 & 13.541 & 0.263 & 0.754 & 0.342 & 0.968 \\
+Corr120 & Approx-Index & 32 & 939.70 [932.78, 940.65] & 14.19 & 288.57 & 6.795 & 0.137 & 0.464 & 0.386 & 0.865 \\
+Corr120 & Approx-Index & 64 & 946.81 [941.41, 950.65] & 14.08 & 294.03 & 5.954 & 0.104 & 1.192 & 0.543 & 0.723 \\
+Corr120 & LPT only & 32 & 1221.16 [1207.40, 1222.58] & 10.92 & 581.24 & 6.696 & 0.000 & 0.465 & 0.382 & 0.866 \\
+Corr120 & Contiguous & 32 & 1753.40 [1739.35, 1755.68] & 7.60 & 587.35 & 4.868 & 0.000 & 7.539 & 0.159 & 0.774 \\
+\midrule
+Hetero120 & Approx-Index & 1 & 1029.42 [1028.97, 1030.15] & 1.00 & 21.84 & 26.516 & 3.152 & 0.000 & 0.239 & 0.991 \\
+Hetero120 & Approx-Index & 2 & 569.99 [565.92, 570.75] & 1.81 & 22.13 & 13.367 & 1.588 & 0.000 & 0.265 & 0.987 \\
+Hetero120 & Approx-Index & 4 & 337.23 [336.70, 338.73] & 3.05 & 22.30 & 6.831 & 0.815 & 0.024 & 0.295 & 0.978 \\
+Hetero120 & Approx-Index & 8 & 225.11 [224.72, 226.40] & 4.57 & 22.90 & 3.593 & 0.418 & 0.041 & 0.303 & 0.968 \\
+Hetero120 & Approx-Index & 16 & 180.59 [180.11, 181.35] & 5.70 & 23.52 & 2.037 & 0.214 & 0.060 & 0.323 & 0.952 \\
+Hetero120 & Approx-Index & 32 & 168.09 [167.34, 168.90] & 6.12 & 24.55 & 1.343 & 0.126 & 0.088 & 0.366 & 0.912 \\
+Hetero120 & Approx-Index & 64 & 176.71 [175.29, 176.79] & 5.83 & 29.97 & 1.078 & 0.100 & 0.161 & 0.564 & 0.764 \\
+Hetero120 & LPT only & 32 & 257.05 [257.01, 257.09] & 4.00 & 117.50 & 1.330 & 0.000 & 0.092 & 0.367 & 0.920 \\
+Hetero120 & Contiguous & 32 & 273.86 [273.38, 274.21] & 3.76 & 117.78 & 1.070 & 0.000 & 0.723 & 0.152 & 0.815 \\
+\midrule
+Stress80 & Approx-Index & 1 & 909.12 [908.46, 909.48] & 1.00 & 14.91 & 45.163 & 0.968 & 0.000 & 0.166 & 0.995 \\
+Stress80 & Approx-Index & 2 & 487.61 [487.57, 488.94] & 1.86 & 14.50 & 22.710 & 0.494 & 0.003 & 0.178 & 0.991 \\
+Stress80 & Approx-Index & 4 & 277.02 [276.85, 277.42] & 3.28 & 14.36 & 11.404 & 0.260 & 0.068 & 0.198 & 0.984 \\
+Stress80 & Approx-Index & 8 & 171.56 [171.04, 171.56] & 5.30 & 14.37 & 5.755 & 0.134 & 0.094 & 0.200 & 0.972 \\
+Stress80 & Approx-Index & 16 & 121.44 [121.30, 121.66] & 7.49 & 14.46 & 2.898 & 0.069 & 0.095 & 0.223 & 0.957 \\
+Stress80 & Approx-Index & 32 & 97.53 [96.96, 97.75] & 9.32 & 15.01 & 1.523 & 0.036 & 0.101 & 0.262 & 0.851 \\
+Stress80 & Approx-Index & 64 & 102.26 [102.21, 102.36] & 8.89 & 18.40 & 1.285 & 0.028 & 0.171 & 0.496 & 0.763 \\
+Stress80 & LPT only & 32 & 115.17 [115.16, 115.23] & 7.89 & 33.74 & 1.492 & 0.000 & 0.105 & 0.267 & 0.848 \\
+Stress80 & Contiguous & 32 & 129.23 [128.57, 129.49] & 7.04 & 33.54 & 1.046 & 0.000 & 0.593 & 0.147 & 0.842 \\
+\midrule
+Ultra80 & Approx-Index & 1 & 982.30 [982.30, 982.41] & 1.00 & 29.92 & 37.728 & 0.959 & 0.000 & 0.167 & 0.995 \\
+Ultra80 & Approx-Index & 2 & 531.21 [530.91, 531.59] & 1.85 & 29.09 & 18.957 & 0.494 & 0.001 & 0.181 & 0.989 \\
+Ultra80 & Approx-Index & 4 & 305.08 [303.87, 305.12] & 3.22 & 29.98 & 9.462 & 0.252 & 0.056 & 0.191 & 0.981 \\
+Ultra80 & Approx-Index & 8 & 193.58 [193.21, 194.65] & 5.07 & 29.70 & 4.802 & 0.130 & 0.096 & 0.197 & 0.967 \\
+Ultra80 & Approx-Index & 16 & 142.35 [141.85, 142.62] & 6.90 & 30.33 & 2.471 & 0.069 & 0.077 & 0.227 & 0.949 \\
+Ultra80 & Approx-Index & 32 & 117.58 [117.33, 117.88] & 8.35 & 31.13 & 1.324 & 0.036 & 0.086 & 0.274 & 0.845 \\
+Ultra80 & Approx-Index & 64 & 123.71 [122.69, 123.91] & 7.94 & 35.07 & 1.212 & 0.027 & 0.197 & 0.505 & 0.756 \\
+Ultra80 & LPT only & 32 & 135.27 [135.20, 135.71] & 7.26 & 49.80 & 1.293 & 0.000 & 0.080 & 0.274 & 0.848 \\
+Ultra80 & Contiguous & 32 & 158.22 [157.54, 158.25] & 6.21 & 49.98 & 1.057 & 0.000 & 1.111 & 0.149 & 0.834 \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+
+\begin{figure*}[!tp]\centering\includegraphics[width=.96\textwidth]{paper_figures/fig_scaling.pdf}\caption{Speedup and phase-time profile measured with CPU affinity. The thread axes and the phase-time axis are logarithmic. Row work includes the parallel sorts and grouping overhead. The grouping curve reports that measured component.}\label{fig:scaling}\end{figure*}
+
+\begin{figure*}[!tp]\centering\includegraphics[width=.96\textwidth]{paper_figures/fig_platform.pdf}\caption{Within-platform strong scaling with logarithmic thread axes. Each panel normalizes by its own one-thread median. The desktop and cloud differ in hardware, operating system and Numba runtime.}\label{fig:platform}\end{figure*}
+
+\subsection{End-to-end comparison at 32 threads}
+
+Table~\ref{tab:matched} reports the measurement groups.
+
+\begin{table*}[!tp]
+\centering
+\caption{Same-affinity end-to-end comparison with 32 threads. Times include construction and the common budget sequence. Maximum gaps use points with exact references.}
+\label{tab:matched}
+\scriptsize
+
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+\toprule
+Snapshot & Method & Runs & Build (ms) & Service (ms) & Audit (ms) & Max gap (\%) & Exact points \\
+\midrule
+Corr120 & Column MILP & 5/5 & 115.87 [114.84, 116.12] & 2346.51 [2343.25, 2348.19] & 2347.23 [2343.93, 2348.92] & 100.000 & 32 \\
+Corr120 & Warm dual & 5/5 & 94.71 [94.20, 94.72] & 751.95 [751.81, 752.17] & 799.68 [799.25, 799.72] & 1.092 & 32 \\
+Corr120 & Approx-Index & 5/5 & 939.70 [932.78, 940.65] & 946.75 [939.80, 947.51] & 993.64 [986.90, 994.09] & 0.380 & 32 \\
+Corr120 & MMKP & 5/5 & 94.00 [93.98, 94.15] & 3513.68 [3513.10, 3514.31] & 3561.03 [3561.02, 3561.73] & 0.076 & 32 \\
+Corr120 & Path MILP & 5/5 & 12.26 [12.23, 12.30] & 2433.47 [2432.43, 2434.04] & 2453.39 [2452.07, 2453.57] & 91.405 & 32 \\
+\midrule
+Hetero120 & Column MILP & 5/5 & 31.44 [31.19, 31.45] & 1938.32 [1938.05, 1940.04] & 1979.05 [1979.01, 1980.63] & 1.112 & 10 \\
+Hetero120 & Warm dual & 5/5 & 29.04 [29.02, 29.14] & 119.17 [119.12, 119.28] & 157.39 [157.22, 157.46] & 0.165 & 10 \\
+Hetero120 & Approx-Index & 5/5 & 168.09 [167.34, 168.90] & 172.13 [171.45, 173.03] & 212.79 [211.56, 213.13] & 0.430 & 10 \\
+Hetero120 & MMKP & 5/5 & 28.98 [28.48, 29.07] & 431.79 [431.12, 431.82] & 469.94 [469.22, 469.98] & 0.022 & 10 \\
+Hetero120 & Path MILP & 5/5 & 12.32 [12.32, 12.32] & 2440.76 [2439.81, 2442.82] & 2462.31 [2461.69, 2464.66] & 94.984 & 10 \\
+\midrule
+Stress80 & Column MILP & 5/5 & 11.50 [11.48, 11.52] & 1011.65 [1009.04, 1012.28] & 1037.36 [1034.49, 1037.48] & 1.946 & 32 \\
+Stress80 & Warm dual & 5/5 & 10.22 [10.21, 10.24] & 62.53 [62.21, 63.17] & 87.39 [85.90, 87.42] & 0.228 & 32 \\
+Stress80 & Approx-Index & 5/5 & 97.53 [96.96, 97.75] & 99.53 [99.02, 99.81] & 121.94 [121.87, 122.48] & 0.647 & 32 \\
+Stress80 & MMKP & 5/5 & 10.24 [10.22, 10.24] & 43.11 [43.07, 43.28] & 67.90 [67.81, 68.30] & 0.494 & 32 \\
+Stress80 & Path MILP & 5/5 & 4.84 [4.84, 5.01] & 998.96 [998.70, 1000.51] & 1023.52 [1023.43, 1025.17] & 0.849 & 32 \\
+\midrule
+Ultra80 & Column MILP & 5/5 & 14.03 [13.97, 14.11] & 1038.68 [1037.96, 1039.43] & 1065.06 [1064.01, 1065.80] & 2.122 & 32 \\
+Ultra80 & Warm dual & 5/5 & 12.55 [12.54, 12.70] & 62.11 [61.93, 62.93] & 86.60 [86.28, 87.29] & 0.159 & 32 \\
+Ultra80 & Approx-Index & 5/5 & 117.58 [117.33, 117.88] & 119.68 [119.47, 120.03] & 143.33 [143.10, 143.57] & 0.604 & 32 \\
+Ultra80 & MMKP & 5/5 & 12.52 [12.51, 12.59] & 47.34 [46.64, 47.36] & 72.08 [71.92, 72.81] & 0.157 & 32 \\
+Ultra80 & Path MILP & 5/5 & 4.99 [4.96, 5.05] & 1058.93 [1058.01, 1060.78] & 1084.28 [1083.26, 1085.81] & 0.210 & 32 \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+
+\subsection{Additional cluster scales}
+
+Table~\ref{tab:expand} reports the measurement groups.
+
+\begin{table*}[!tp]
+\centering
+\caption{Additional generated scales at $P=32$.}
+\label{tab:expand}
+\scriptsize
+
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrr@{}}
+\toprule
+Snapshot & Method & Runs & Build (ms) & Audit (ms) & Peak RSS (MiB) & Max gap (\%) \\
+\midrule
+Corr16 & Column MILP & 5/5 & 9.22 [9.18, 9.28] & 2006.57 [2003.72, 2007.13] & 216.12 & 9.443 \\
+Corr16 & Warm dual & 5/5 & 7.04 [6.98, 7.07] & 63.35 [63.17, 63.37] & 222.29 & 4.004 \\
+Corr16 & Approx-Index & 5/5 & 14.56 [14.49, 14.62] & 19.90 [19.77, 20.00] & 308.46 & 0.473 \\
+Corr16 & MMKP & 5/5 & 7.07 [7.05, 7.09] & 63.01 [62.98, 63.10] & 210.03 & 0.000 \\
+Corr16 & Path MILP & 5/5 & 1.71 [1.70, 1.73] & 794.64 [793.50, 795.18] & 167.83 & 0.480 \\
+Corr16 & Exact-DP & 5/5 & 10.23 [10.18, 10.31] & 15.41 [15.38, 15.52] & 208.11 & 0.000 \\
+\midrule
+Corr160 & Column MILP & 5/5 & 145.31 [144.64, 145.78] & 2463.23 [2460.57, 2464.08] & 249.87 & 100.000 \\
+Corr160 & Warm dual & 5/5 & 117.63 [117.46, 117.73] & 1003.19 [1002.49, 1003.70] & 241.52 & 0.449 \\
+Corr160 & Approx-Index & 5/5 & 2060.76 [2060.09, 2064.12] & 2137.72 [2137.56, 2140.57] & 762.84 & 0.403 \\
+Corr160 & MMKP & 5/5 & 118.09 [117.83, 118.39] & 6415.22 [6415.00, 6437.69] & 227.64 & 0.035 \\
+Corr160 & Path MILP & 5/5 & 13.97 [13.90, 16.02] & 2543.36 [2543.31, 2545.91] & 170.09 & 100.000 \\
+Corr160 & Exact-DP & 5/5 & 3530.14 [3528.65, 3533.84] & 3599.21 [3598.03, 3603.21] & 1441.33 & 0.000 \\
+\midrule
+Corr80 & Column MILP & 5/5 & 43.32 [42.86, 43.38] & 5059.18 [5057.74, 5059.67] & 226.30 & 100.000 \\
+Corr80 & Warm dual & 5/5 & 34.23 [34.13, 34.39] & 246.63 [245.61, 246.99] & 227.73 & 3.253 \\
+Corr80 & Approx-Index & 5/5 & 268.19 [264.96, 269.54] & 296.47 [292.80, 297.92] & 380.01 & 0.463 \\
+Corr80 & MMKP & 5/5 & 34.05 [33.97, 34.08] & 1268.70 [1268.30, 1268.71] & 216.20 & 0.094 \\
+Corr80 & Path MILP & 5/5 & 8.01 [8.00, 8.02] & 1945.72 [1945.01, 1945.76] & 173.44 & 0.748 \\
+Corr80 & Exact-DP & 5/5 & 395.36 [395.11, 395.64] & 422.02 [421.72, 422.19] & 379.11 & 0.000 \\
+\midrule
+Hetero160 & Column MILP & 5/5 & 39.83 [39.79, 39.86] & 2106.81 [2105.24, 2107.63] & 222.09 & 55.641 \\
+Hetero160 & Warm dual & 5/5 & 36.49 [36.34, 36.72] & 202.58 [201.81, 202.96] & 230.70 & 0.287 \\
+Hetero160 & Approx-Index & 5/5 & 305.40 [304.91, 305.63] & 365.42 [364.40, 365.49] & 443.64 & 0.372 \\
+Hetero160 & MMKP & 5/5 & 36.70 [36.67, 36.86] & 810.98 [810.84, 811.13] & 216.63 & 0.029 \\
+Hetero160 & Path MILP & 5/5 & 14.07 [13.99, 14.08] & 2593.70 [2592.76, 2593.88] & 169.95 & 100.000 \\
+Hetero160 & Exact-DP & 5/5 & 1962.24 [1960.29, 1962.54] & 2021.04 [2018.86, 2021.21] & 1067.19 & 0.000 \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+
+\subsection{Service and audit crossovers}
+
+Table~\ref{tab:order} reports the measurement groups.
+
+Fig.~\ref{fig:queries} shows how construction is amortized, and Fig.~\ref{fig:latency} shows the per-query tails after construction.
+
+Exact-DP covers all \UltraExactPoints{} Ultra80 budgets. The maximum observed gap of Approx-Index in the row-serpentine sweep is \UltraFullGap{}\%.
+
+The Corr120 row-serpentine median curves cross warm dual at query \CorrServiceCross{} in service and \CorrAuditCross{} in audit. The table pools the paired repeats across all five permutations to show the sensitivity to order and timing.
+
+\begin{table*}[!tp]
+\centering
+\caption{Order sensitivity at $P=32$. Crossover ranges pool all traversal orders and show missing crossovers over paired repeats in parentheses. Remaining columns use the row-serpentine order. MILP/Exact/UB gives the counts of MILP certificates, exact objectives, and points with a finite upper bound.}
+\label{tab:order}
+\scriptsize
+
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrrrr@{}}
+\toprule
+Snapshot & Method & Service $Q^*$ & Audit $Q^*$ & Service (s) & Audit (s) & MILP/Exact/UB & Max gap (\%) & Bound (\%) \\
+\midrule
+Corr120 & Warm dual & -- & -- & 20.02 [20.01, 20.04] & 21.42 [21.41, 21.44] & 16/1024/1024 & 7.932 & -- \\
+Corr120 & Approx-Index & 21--85 (0/25) & 21--85 (0/25) & 1.10 [1.09, 1.11] & 2.46 [2.46, 2.47] & 16/1024/1024 & 0.490 & -- \\
+Corr120 & Exact-DP & 37--131 (0/25) & 37--131 (0/25) & 1.69 [1.69, 1.69] & 2.98 [2.97, 3.01] & 16/1024/1024 & 0.000 & -- \\
+Hetero120 & Warm dual & -- & -- & 1.52 [1.51, 1.52] & 2.73 [2.72, 2.75] & 16/1024/1024 & 0.820 & -- \\
+Hetero120 & Approx-Index & 29--230 (0/25) & 31--290 (0/25) & 0.28 [0.28, 0.28] & 1.53 [1.52, 1.54] & 16/1024/1024 & 0.509 & -- \\
+Hetero120 & Exact-DP & 256--722 (0/25) & 253--718 (0/25) & 0.94 [0.94, 0.94] & 2.11 [2.11, 2.15] & 16/1024/1024 & 0.000 & -- \\
+Corr120-B & Warm dual & -- & -- & 17.85 [17.84, 17.85] & 19.24 [19.23, 19.29] & 0/1024/1024 & 7.790 & -- \\
+Corr120-B & Approx-Index & 18--72 (0/25) & 18--72 (0/25) & 1.01 [1.00, 1.01] & 2.36 [2.35, 2.37] & 0/1024/1024 & 0.529 & -- \\
+Corr120-B & Exact-DP & 39--123 (0/25) & 39--124 (0/25) & 1.57 [1.57, 1.57] & 2.84 [2.83, 2.88] & 0/1024/1024 & 0.000 & -- \\
+Hetero120-B & Warm dual & -- & -- & 1.47 [1.47, 1.47] & 2.68 [2.67, 2.69] & 0/1024/1024 & 0.413 & -- \\
+Hetero120-B & Approx-Index & 30--253 (0/25) & 22--314 (0/25) & 0.28 [0.28, 0.28] & 1.53 [1.51, 1.54] & 0/1024/1024 & 0.444 & -- \\
+Hetero120-B & Exact-DP & 252--770 (0/25) & 249--767 (0/25) & 0.94 [0.93, 0.94] & 2.11 [2.11, 2.12] & 0/1024/1024 & 0.000 & -- \\
+Ultra80 & Warm dual & -- & -- & 1.05 [1.02, 1.07] & 1.83 [1.78, 1.84] & 564/1024/1024 & 0.530 & -- \\
+Ultra80 & Approx-Index & 63--190 (0/25) & 62--189 (0/25) & 0.17 [0.17, 0.17] & 0.93 [0.92, 0.94] & 564/1024/1024 & 0.656 & -- \\
+Ultra80 & Exact-DP & -- (25/25) & -- (25/25) & 19.77 [19.75, 19.83] & 20.51 [20.49, 20.57] & 564/1024/1024 & 0.000 & -- \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+
+\begin{figure*}[!tp]\centering\includegraphics[width=.96\textwidth]{paper_figures/fig_queries.pdf}\caption{Order-suite row-serpentine prefix medians. Solid lines show service including witness reconstruction. Dashed lines also include independent feasibility checks.}\label{fig:queries}\end{figure*}
+
+\begin{figure*}[!tp]\centering\includegraphics[width=.96\textwidth]{paper_figures/fig_latency.pdf}\caption{Post-first-query latency. Solid lines are query and witness reconstruction. Dashed lines add independent feasibility checks.}\label{fig:latency}\end{figure*}
+
+
+
+\subsection{MILP quality and timing}
+
+Table~\ref{tab:milp} reports the measurement groups.
+
+The configured HiGHS limit applies to its solver clock. Total service also includes the model update, start handling, and result decoding. The invocation clock includes any solver finalization before return.
+
+For Hetero120 at a 60 ms path-model limit, median solver invocation is \HeteroCall{} ms and median measured clock overrun is \HeteroOver{} ms. The solver returned \HeteroZero{} zero-utility witnesses, including \HeteroNoStart{} without a valid incumbent.
+
+For Corr120 at a 60 ms path-model limit, median solver invocation is \CorrCall{} ms and median measured clock overrun is \CorrOver{} ms. The solver returned \CorrZero{} zero-utility witnesses, including \CorrNoStart{} without a valid incumbent.
+
+\begin{table*}[!tp]
+\centering
+\caption{Solver quality and time by per-query limit at $P=32$. Timing components use medians in ms. The final columns count certificates, missing incumbents and zero-valued outputs across completed repeats.}
+\label{tab:milp}
+\scriptsize
+
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrrrrrr@{}}
+\toprule
+Snapshot & Method & RHS (ms) & Start (ms) & Call (ms) & Overrun (ms) & Decode (ms) & Max gap (\%) & Cert. & No inc. & Zero \\
+\midrule
+Corr120 & col200 & 0.03 & 0.00 & 478.94 & 277.33 & 0.09 & 100.000 & 0 & 80 & 80 \\
+Corr120 & col500 & 0.03 & 0.00 & 753.24 & 251.65 & 0.09 & 100.000 & 0 & 80 & 80 \\
+Corr120 & col60 & 0.03 & 0.00 & 69.58 & 7.96 & 0.09 & 100.000 & 0 & 80 & 80 \\
+Corr120 & path200 & 0.04 & 0.16 & 96.25 & 0.00 & 0.32 & 0.313 & 70 & 0 & 0 \\
+Corr120 & path500 & 0.04 & 0.16 & 96.32 & 0.00 & 0.32 & 0.000 & 80 & 0 & 0 \\
+Corr120 & path60 & 0.04 & 0.12 & 75.44 & 14.87 & 0.25 & 75.910 & 0 & 0 & 0 \\
+\midrule
+Hetero120 & col200 & 0.03 & 0.10 & 201.64 & 1.16 & 0.24 & 1.011 & 39 & 0 & 0 \\
+Hetero120 & col500 & 0.03 & 0.10 & 48.09 & 0.00 & 0.24 & 0.000 & 80 & 0 & 0 \\
+Hetero120 & col60 & 0.03 & 0.09 & 61.19 & 0.72 & 0.23 & 1.011 & 5 & 0 & 0 \\
+Hetero120 & path200 & 0.04 & 0.14 & 84.23 & 0.00 & 0.28 & 0.104 & 75 & 0 & 0 \\
+Hetero120 & path500 & 0.04 & 0.14 & 84.25 & 0.00 & 0.29 & 0.104 & 75 & 0 & 0 \\
+Hetero120 & path60 & 0.04 & 0.13 & 75.25 & 14.68 & 0.25 & 92.400 & 0 & 0 & 0 \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+
+\begin{figure*}[!tp]\centering\includegraphics[width=.96\textwidth]{paper_figures/fig_milp.pdf}\caption{MILP quality under three configured limits. Point labels indicate the solver limit in ms. Gaps use available exact references, and call time includes solver finalization.}\label{fig:milp}\end{figure*}
+
+\subsection{Gang configurations}
+
+Table~\ref{tab:gang} reports the measurement groups.
+
+The column relaxation gap and the feasible gap measure different effects and can peak at different budgets.
+
+On Gang120 the median audit totals are \GangExactTime{} ms with Exact-DP and \GangApproxTime{} ms with Approx-Index. The compact envelope favors the exact grid.
+
+The largest warm-dual feasible gap falls from \GangBaseGap{}\% on Gang80 to \GangJointGap{}\% after the joint perturbation. The perturbation changes the first six gang modes under the same global budget sequence.
+
+\begin{table*}[!tp]
+\centering
+\caption{Gang sizes and corresponding LP, feasible and price gaps at $P=32$.}
+\label{tab:gang}
+\scriptsize
+
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+\toprule
+Snapshot & Method & Audit total (ms) & Max gap (\%) & Mean LP (\%) & Max LP (\%) & Price gap (\%) & Residual (\%) \\
+\midrule
+Gang120 & Column MILP & 1499.05 [1497.78, 1500.09] & 0.000 & -- & -- & -- & -- \\
+Gang120 & Cold dual & 77.00 [75.22, 80.17] & 25.363 & -- & -- & 48.073 & 37.368 \\
+Gang120 & Warm dual & 62.97 [61.28, 65.10] & 25.363 & -- & -- & 30.677 & 2.402 \\
+Gang120 & Greedy & 5.36 [5.34, 5.37] & 29.724 & -- & -- & -- & -- \\
+Gang120 & Approx-Index & 42.23 [41.50, 43.46] & 0.484 & -- & -- & -- & -- \\
+Gang120 & Column LP & 19.26 [19.25, 19.34] & -- & 23.307 & 38.596 & -- & -- \\
+Gang120 & MMKP & 38.12 [37.87, 38.62] & 25.363 & -- & -- & -- & -- \\
+Gang120 & Column 1 s & 1990.72 [1990.68, 1993.15] & 0.000 & -- & -- & -- & -- \\
+Gang120 & Exact-DP & 14.05 [13.41, 14.32] & 0.000 & -- & -- & -- & -- \\
+\midrule
+Gang40 & Column MILP & 1181.03 [1180.38, 1182.36] & 0.000 & -- & -- & -- & -- \\
+Gang40 & Cold dual & 30.47 [29.87, 40.58] & 26.059 & -- & -- & 33.019 & 10.641 \\
+Gang40 & Warm dual & 30.92 [30.62, 34.66] & 26.059 & -- & -- & 30.787 & 1.714 \\
+Gang40 & Greedy & 2.00 [1.99, 2.00] & 30.650 & -- & -- & -- & -- \\
+Gang40 & Approx-Index & 12.67 [12.59, 12.75] & 0.478 & -- & -- & -- & -- \\
+Gang40 & Column LP & 16.91 [16.83, 17.08] & -- & 23.771 & 39.653 & -- & -- \\
+Gang40 & MMKP & 8.50 [8.25, 8.58] & 26.059 & -- & -- & -- & -- \\
+Gang40 & Column 1 s & 1276.40 [1276.00, 1278.96] & 0.000 & -- & -- & -- & -- \\
+Gang40 & Exact-DP & 5.47 [5.33, 5.57] & 0.000 & -- & -- & -- & -- \\
+\midrule
+Gang80 & Column MILP & 1101.60 [1101.30, 1102.68] & 0.000 & -- & -- & -- & -- \\
+Gang80 & Cold dual & 37.54 [37.53, 39.61] & 25.178 & -- & -- & 46.722 & 34.986 \\
+Gang80 & Warm dual & 34.37 [33.51, 44.86] & 25.178 & -- & -- & 30.214 & 0.807 \\
+Gang80 & Greedy & 3.66 [3.65, 3.67] & 30.014 & -- & -- & -- & -- \\
+Gang80 & Approx-Index & 26.03 [24.72, 26.97] & 0.286 & -- & -- & -- & -- \\
+Gang80 & Column LP & 18.11 [18.05, 18.19] & -- & 22.862 & 37.879 & -- & -- \\
+Gang80 & MMKP & 19.23 [19.20, 19.58] & 25.178 & -- & -- & -- & -- \\
+Gang80 & Column 1 s & 1236.52 [1235.02, 1236.59] & 0.000 & -- & -- & -- & -- \\
+Gang80 & Exact-DP & 9.54 [9.52, 9.55] & 0.000 & -- & -- & -- & -- \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+
+\begin{figure*}[!tp]\centering\includegraphics[width=.96\textwidth]{paper_figures/fig_gang.pdf}\caption{Gang stress tests at $P=32$. Hatched bars show the LP integrality gap. Solid bars show feasible-solution gaps. The audit-time axis is logarithmic.}\label{fig:gang}\end{figure*}
+
+\subsection{Sensitivity of Gang80}
+
+Table~\ref{tab:gangsens} reports the measurement groups.
+
+\begin{table*}[!tp]
+\centering
+\caption{Sensitivity to the scale and resource ratios of the larger gangs at $P=32$.}
+\label{tab:gangsens}
+\scriptsize
+
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+\toprule
+Snapshot & Method & Audit total (ms) & Max gap (\%) & Mean LP (\%) & Max LP (\%) & Price gap (\%) & Residual (\%) \\
+\midrule
+Joint change & Cold dual & 42.62 [36.36, 44.42] & 19.024 & -- & -- & 29.668 & 17.264 \\
+Joint change & Warm dual & 41.97 [41.25, 42.22] & 1.416 & -- & -- & 19.708 & 5.548 \\
+Joint change & Greedy & 3.94 [3.94, 3.94] & 23.052 & -- & -- & -- & -- \\
+Joint change & Approx-Index & 24.62 [23.72, 24.92] & 0.160 & -- & -- & -- & -- \\
+Joint change & Column LP & 19.01 [18.92, 19.04] & -- & 9.807 & 22.651 & -- & -- \\
+Joint change & MMKP & 18.93 [18.67, 19.20] & 1.403 & -- & -- & -- & -- \\
+Joint change & Exact-DP & 9.87 [9.54, 9.91] & 0.000 & -- & -- & -- & -- \\
+\midrule
+Overlap & Cold dual & 43.15 [43.01, 44.36] & 4.455 & -- & -- & 41.724 & 29.072 \\
+Overlap & Warm dual & 38.37 [38.34, 46.63] & 4.455 & -- & -- & 27.601 & 2.573 \\
+Overlap & Greedy & 4.02 [4.01, 4.04] & 3.575 & -- & -- & -- & -- \\
+Overlap & Approx-Index & 25.00 [24.10, 25.14] & 0.297 & -- & -- & -- & -- \\
+Overlap & Column LP & 18.50 [18.46, 18.51] & -- & 18.411 & 36.162 & -- & -- \\
+Overlap & MMKP & 19.89 [19.24, 19.97] & 1.655 & -- & -- & -- & -- \\
+Overlap & Exact-DP & 9.71 [9.68, 9.72] & 0.000 & -- & -- & -- & -- \\
+\midrule
+Smaller gangs & Cold dual & 38.34 [36.71, 39.87] & 2.047 & -- & -- & 27.482 & 14.026 \\
+Smaller gangs & Warm dual & 37.07 [36.75, 46.05] & 1.638 & -- & -- & 23.083 & 8.229 \\
+Smaller gangs & Greedy & 3.76 [3.76, 3.78] & 27.301 & -- & -- & -- & -- \\
+Smaller gangs & Approx-Index & 24.40 [23.84, 25.31] & 0.299 & -- & -- & -- & -- \\
+Smaller gangs & Column LP & 18.69 [18.69, 18.69] & -- & 13.825 & 28.835 & -- & -- \\
+Smaller gangs & MMKP & 19.30 [19.29, 19.52] & 1.638 & -- & -- & -- & -- \\
+Smaller gangs & Exact-DP & 9.81 [9.52, 9.84] & 0.000 & -- & -- & -- & -- \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+
+
+
+

@@ -1,0 +1,4 @@
+# Preserve frozen hashes across Git line-ending settings.
+*.py -text
+*.json -text
+*.gz binary

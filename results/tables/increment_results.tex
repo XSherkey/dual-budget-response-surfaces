@@ -1,0 +1,210 @@
+\subsection{Dataset and configuration inventory}
+
+\begin{table*}[!tp]
+\caption{Frozen cloud snapshots. Query counts are per stream. Max local gives the largest materialized local frontier. \(U\) sums component maxima. Main runs use 5\% trim, \(b=2\) for the strongly correlated 120/160 family and \(b=4\) otherwise. The exact grid guards are 32 GB and 320 million root cells.}\label{tab:datasets}\centering\scriptsize
+\begin{tabular}{@{}lrrrrrrrrr@{}}\toprule
+Snapshot & Tasks & Options & Resources & Max local & \(U\) & \(\bar K\) & \(\bar B\) & Queries & \(P\) \\\midrule
+Corr120 & 1440 & 2880 & 3360 & 581 & 25425 & 893 & 15730 & 16,32,1024 & 1,2,4,8,16,32,64 \\
+Corr16 & 160 & 320 & 384 & 235 & 3014 & 99 & 1580 & 32 & 32 \\
+Corr160 & 1920 & 3840 & 4480 & 481 & 33514 & 1190 & 20678 & 32 & 32 \\
+Corr40 & 480 & 960 & 1120 & 509 & 8379 & 298 & 5203 & 32 & 32 \\
+Corr80 & 800 & 1600 & 1920 & 294 & 15827 & 496 & 8418 & 32 & 32 \\
+Gang120 & 120 & 240 & 120 & 3 & 3099 & 110 & 155 & 64 & 32 \\
+Gang40 & 40 & 80 & 40 & 3 & 2915 & 110 & 155 & 64 & 32 \\
+Gang80 & 80 & 160 & 80 & 3 & 3009 & 110 & 155 & 64 & 32 \\
+Joint change & 80 & 160 & 80 & 3 & 2034 & 110 & 155 & 64 & 32 \\
+Overlap & 80 & 160 & 80 & 3 & 3009 & 110 & 155 & 64 & 32 \\
+Gang small & 80 & 160 & 80 & 3 & 2034 & 110 & 155 & 64 & 32 \\
+Hetero120 & 1440 & 2880 & 3360 & 59 & 94755 & 893 & 15527 & 16,32,1024 & 1,2,4,8,16,32,64 \\
+Hetero160 & 1920 & 3840 & 4480 & 57 & 122753 & 1190 & 20665 & 32 & 32 \\
+Triple utility & 480 & 960 & 1120 & 509 & 25137 & 298 & 5203 & 32 & 32 \\
+Corr120-B & 1440 & 2880 & 3360 & 484 & 24682 & 893 & 15215 & 1024 & 32 \\
+Hetero120-B & 1440 & 2880 & 3360 & 60 & 91672 & 893 & 15367 & 1024 & 32 \\
+Regions & 240 & 320 & 520 & 17 & 955 & 240 & 672 & 32 & 1,32 \\
+Smaller b & 480 & 960 & 1120 & 509 & 8379 & 298 & 2601 & 32 & 32 \\
+Smaller k & 480 & 960 & 1120 & 509 & 8379 & 149 & 5203 & 32 & 32 \\
+Smaller f & 480 & 480 & 1120 & 7 & 8200 & 298 & 5203 & 32 & 32 \\
+Stress40 & 240 & 320 & 520 & 23 & 103654 & 2400 & 80664 & 32 & 1 \\
+Stress80 & 480 & 640 & 1040 & 22 & 208303 & 4800 & 161232 & 32 & 1,2,4,8,16,32,64 \\
+Ultra80 & 480 & 640 & 1040 & 24 & 206738 & 480 & 1410013 & 32,1024 & 1,2,4,8,16,32,64 \\
+Weak & 480 & 960 & 1120 & 53 & 31103 & 298 & 5280 & 32 & 32 \\
+\bottomrule\end{tabular}\end{table*}
+
+
+\subsection{Paired quality and gang comparisons}
+
+\begin{table*}[!tp]
+\caption{MILP at \(P=32\). A quality hit returns a valid incumbent with at least 99\% of the exact utility. Service latency is measured at return and is conditional on a hit.}\label{tab:quality}\centering\scriptsize
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Snapshot & Method & No incumbent & Valid zero & Quality hits & Service (ms) \\\midrule
+Corr120 & path60 & 0 & 0 & 0/80 & -- \\
+Corr120 & path200 & 0 & 0 & 80/80 & 96.79 \\
+Corr120 & path500 & 0 & 0 & 80/80 & 96.86 \\
+Corr120 & col60 & 80 & 0 & 0/80 & -- \\
+Corr120 & col200 & 80 & 0 & 0/80 & -- \\
+Corr120 & col500 & 80 & 0 & 0/80 & -- \\
+Hetero120 & path60 & 0 & 0 & 0/80 & -- \\
+Hetero120 & path200 & 0 & 0 & 80/80 & 84.71 \\
+Hetero120 & path500 & 0 & 0 & 80/80 & 84.74 \\
+Hetero120 & col60 & 0 & 0 & 10/80 & 55.67 \\
+Hetero120 & col200 & 0 & 0 & 75/80 & 120.39 \\
+Hetero120 & col500 & 0 & 0 & 80/80 & 48.47 \\
+\bottomrule\end{tabular}\end{table*}
+
+
+\begin{table*}[!tp]
+\caption{Same-budget Gang80 decomposition using the first frozen repeat at \(P=32\).}\label{tab:gangpaired}\centering\scriptsize
+\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+\(K,B\) & Snapshot & LP & Optimum & Price bound & Repair & LP minus opt. & Opt. minus repair \\\midrule
+75, 149 & Gang80 & 1250.2 & 1026 & 1253.6 & 1026 & 224.2 & 0 \\
+75, 149 & Overlap & 1367.4 & 1038 & 1370.7 & 1026 & 329.4 & 12 \\
+75, 149 & Joint change & 1255.6 & 1230 & 1256.9 & 1228 & 25.6 & 2 \\
+90, 119 & Gang80 & 1267.2 & 1035 & 1268.4 & 1028 & 232.2 & 7 \\
+90, 119 & Overlap & 1143.1 & 1026 & 1145.8 & 1018 & 117.1 & 8 \\
+90, 119 & Joint change & 1121.6 & 985 & 1122.2 & 974 & 136.6 & 11 \\
+100, 137 & Gang80 & 1417.5 & 1059 & 1420.4 & 1052 & 358.5 & 7 \\
+100, 137 & Overlap & 1309.4 & 1059 & 1310.6 & 1048 & 250.4 & 11 \\
+100, 137 & Joint change & 1281.9 & 1249 & 1283.0 & 1245 & 32.9 & 4 \\
+110, 119 & Gang80 & 1427.0 & 1035 & 1427.9 & 1028 & 392.0 & 7 \\
+110, 119 & Overlap & 1143.1 & 1027 & 1143.6 & 1018 & 116.1 & 9 \\
+110, 119 & Joint change & 1121.6 & 986 & 1122.1 & 978 & 135.6 & 8 \\
+\bottomrule\end{tabular}\end{table*}
+
+
+\subsection{Supplementary systems and structure experiments}
+
+The supplemental cloud archive contains 585 runs and 1,606,080 independently checked assignments. The original measurements retain their original protocol and the added measurements use the same process affinity, timing boundaries and rotating repeat order.
+
+\begin{table*}[!tp]
+\caption{All-budget schedule oracle at \(P=4\). The tolerance column gives the per-node allocation at 5\% nominal tolerance.}\label{tab:schedules}\centering\scriptsize
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Schedule & Block & Period & \(H\) & \(H_{\rm act}\) & \(\delta_u\) & Checks \\\midrule
+Per-Node & 2 & -- & 4 & 4 & 0.0125 & 1944 \\
+Periodic & 2 & 2 & 1 & 1 & 0.0500 & 1944 \\
+Balanced & 5 & -- & 4 & 4 & 0.0125 & 1944 \\
+Chain & 1 & -- & 5 & 5 & 0.0100 & 1944 \\
+Periodic & 5 & 2 & 0 & 0 & 0 & 1944 \\
+Periodic & 1 & 2 & 2 & 2 & 0.0250 & 1944 \\
+\bottomrule\end{tabular}\end{table*}
+
+
+\begin{table*}[!tp]
+\caption{Reserved budget and realized height of the frozen merge trees at \(P=32\) and 5\% tolerance.}\label{tab:trimdepth}\centering\scriptsize
+\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+Snapshot & Method & Components & Block & Period & Reserved & Actual & \(\delta_u\) \\\midrule
+Corr120 & index & 120 & 2 & -- & 61 & 61 & 0.00082 \\
+Corr120 & balanced & 120 & 120 & -- & 8 & 7 & 0.00625 \\
+Corr120 & chain & 120 & 1 & -- & 120 & 120 & 0.00042 \\
+Corr120 & b1 & 120 & 1 & 2 & 60 & 60 & 0.00083 \\
+Corr120 & b2 & 120 & 2 & 2 & 30 & 30 & 0.00167 \\
+Corr120 & b4 & 120 & 4 & 2 & 15 & 15 & 0.00333 \\
+Corr120 & b8 & 120 & 8 & 2 & 7 & 7 & 0.00714 \\
+Corr120 & r1 & 120 & 2 & 1 & 59 & 59 & 0.00085 \\
+Corr120 & r3 & 120 & 2 & 3 & 20 & 20 & 0.00250 \\
+Corr120 & r4 & 120 & 2 & 4 & 15 & 15 & 0.00333 \\
+Ultra80 & index & 80 & 4 & -- & 22 & 22 & 0.00227 \\
+Ultra80 & balanced & 80 & 80 & -- & 8 & 7 & 0.00625 \\
+Ultra80 & chain & 80 & 1 & -- & 80 & 80 & 0.00063 \\
+Ultra80 & b1 & 80 & 1 & 2 & 40 & 40 & 0.00125 \\
+Ultra80 & b2 & 80 & 2 & 2 & 20 & 20 & 0.00250 \\
+Ultra80 & b4 & 80 & 4 & 2 & 10 & 10 & 0.00500 \\
+Ultra80 & b8 & 80 & 8 & 2 & 5 & 5 & 0.01000 \\
+Ultra80 & r1 & 80 & 2 & 1 & 39 & 39 & 0.00128 \\
+Ultra80 & r3 & 80 & 2 & 3 & 13 & 13 & 0.00385 \\
+Ultra80 & r4 & 80 & 2 & 4 & 10 & 10 & 0.00500 \\
+\bottomrule\end{tabular}\end{table*}
+
+
+\begin{figure*}[!tp]\centering\includegraphics[width=.97\textwidth]{paper_figures/fig_coverage.pdf}\caption{Controlled unit-slope kernel pairs. The right panel uses a logarithmic vertical axis. Timings are medians over five rotated repeats.}\label{fig:coverage}\end{figure*}
+
+Fig.~\ref{fig:coverage} separates the run kernel from whole-index construction. Increasing the share of unit-slope labels reduces point-pair expansion under a fixed endpoint range. The timing includes buffer setup and the common dominance pass, so emitted-candidate savings need not translate proportionally to wall-clock savings.
+
+\begin{table*}[!tp]
+\caption{Utility scaling and kernel controls at \(P=32\). Pair visits count the splice-level runs or point pairs.}\label{tab:coverage}\centering\scriptsize
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Input & Kernel & Repeats & Coverage (\%) & Pair visits & Emissions & Build (ms) \\\midrule
+Corr40 & Approx-Index & 5 & 93.6 & 241,123,803 & 266,025,018 & 99.62 \\
+Corr40 & Point trim & 5 & 93.6 & 392,605,034 & 392,605,034 & 122.41 \\
+Triple utility & Approx-Index & 5 & 0.0 & 467,151,823 & 467,151,823 & 154.39 \\
+Triple utility & Point trim & 5 & 0.0 & 467,151,823 & 467,151,823 & 149.96 \\
+\bottomrule\end{tabular}\end{table*}
+
+
+\begin{figure*}[!tp]\centering\includegraphics[width=.97\textwidth]{paper_figures/fig_tolerance.pdf}\caption{Tolerance sweep at \(P=32\). The build-time axes use logarithmic scales. Observed gaps use the exact objectives.}\label{fig:tolerance}\end{figure*}
+
+\begin{table*}[!tp]
+\caption{Tolerance sweep at \(P=32\). Build time, sampled RSS and labels are medians. Each gap column gives the largest corresponding percentile across repeats.}\label{tab:tolerance}\centering\scriptsize
+\begin{tabular}{@{}lrrrrrrrrr@{}}\toprule
+Snapshot & Tolerance (\%) & Runs & Build (ms) & RSS (MiB) & Labels & p50 & p95 & p99 & Max \\\midrule
+Corr40 & 0.1 & 5 & 104.4 & 392.8 & 477197 & 0.000 & 0.000 & 0.000 & 0.000 \\
+Corr40 & 0.5 & 5 & 159.8 & 358.8 & 245149 & 0.000 & 0.040 & 0.066 & 0.080 \\
+Corr40 & 1 & 5 & 124.1 & 343.4 & 146736 & 0.031 & 0.077 & 0.117 & 0.121 \\
+Corr40 & 2 & 5 & 118.6 & 334.0 & 82729 & 0.072 & 0.282 & 0.380 & 0.380 \\
+Corr40 & 5 & 5 & 100.7 & 320.8 & 36479 & 0.273 & 0.618 & 0.737 & 0.737 \\
+Corr40 & 10 & 5 & 63.5 & 316.1 & 19073 & 0.468 & 1.282 & 1.458 & 1.522 \\
+Corr120 & 0.1 & 5 & 3331.6 & 1174.2 & 4540150 & 0.000 & 0.000 & 0.000 & 0.000 \\
+Corr120 & 0.5 & 5 & 3570.4 & 1152.6 & 3253498 & 0.000 & 0.027 & 0.045 & 0.052 \\
+Corr120 & 1 & 5 & 3139.9 & 1027.8 & 2076330 & 0.008 & 0.087 & 0.117 & 0.120 \\
+Corr120 & 2 & 5 & 2039.8 & 765.1 & 1223705 & 0.019 & 0.175 & 0.190 & 0.190 \\
+Corr120 & 5 & 5 & 950.1 & 583.8 & 559270 & 0.052 & 0.415 & 0.470 & 0.490 \\
+Corr120 & 10 & 5 & 570.3 & 456.9 & 295933 & 0.110 & 0.872 & 1.051 & 1.156 \\
+Hetero120 & 0.1 & 5 & 1315.1 & 531.5 & 288982 & 0.000 & 0.005 & 0.007 & 0.008 \\
+Hetero120 & 0.5 & 5 & 565.4 & 559.2 & 132427 & 0.011 & 0.039 & 0.048 & 0.061 \\
+Hetero120 & 1 & 5 & 385.6 & 530.7 & 79264 & 0.027 & 0.077 & 0.097 & 0.127 \\
+Hetero120 & 2 & 5 & 266.0 & 448.6 & 45793 & 0.071 & 0.173 & 0.185 & 0.194 \\
+Hetero120 & 5 & 5 & 169.5 & 379.7 & 20568 & 0.227 & 0.409 & 0.494 & 0.509 \\
+Hetero120 & 10 & 5 & 127.8 & 361.7 & 10715 & 0.501 & 0.896 & 0.903 & 1.113 \\
+Ultra80 & 0.1 & 5 & 1276.6 & 567.7 & 837044 & 0.000 & 0.005 & 0.007 & 0.009 \\
+Ultra80 & 0.5 & 5 & 486.1 & 470.6 & 279143 & 0.022 & 0.045 & 0.045 & 0.045 \\
+Ultra80 & 1 & 5 & 308.9 & 422.7 & 156503 & 0.040 & 0.074 & 0.098 & 0.098 \\
+Ultra80 & 2 & 5 & 194.2 & 392.5 & 84486 & 0.109 & 0.204 & 0.213 & 0.213 \\
+Ultra80 & 5 & 5 & 117.7 & 361.0 & 35772 & 0.305 & 0.604 & 0.656 & 0.656 \\
+Ultra80 & 10 & 5 & 84.8 & 355.1 & 18337 & 0.694 & 1.228 & 1.228 & 1.228 \\
+\bottomrule\end{tabular}\end{table*}
+
+
+Table~\ref{tab:tolerance} and Fig.~\ref{fig:tolerance} give the accuracy and construction trade-off. Every error on these frozen grids uses an exact objective. Singleton buckets and uneven allocation of utility across subtrees help explain the distance from the worst-case bound.
+
+\begin{figure*}[!tp]\centering\includegraphics[width=.97\textwidth]{paper_figures/fig_exactscale.pdf}\caption{Exact-DP and Approx-Index strong scaling. The thread axis is logarithmic. The dashed fit uses \(1/[f+(1-f)/P]\) on the plotted thread subset.}\label{fig:exactscale}\end{figure*}
+
+\begin{table*}[!tp]
+\caption{Amdahl fits on normalized construction time at \(P=1,4,16,32\). The fitted fraction also absorbs scheduling overhead.}\label{tab:amdahl}\centering\scriptsize
+\begin{tabular}{@{}lrrr@{}}\toprule
+Snapshot & Method & Serial fraction & Measured 32-thread speedup \\\midrule
+Corr120 & Exact-DP & 0.050 & 13.30 \\
+Corr120 & Approx-Index & 0.041 & 14.19 \\
+Hetero120 & Exact-DP & 0.149 & 5.78 \\
+Hetero120 & Approx-Index & 0.123 & 6.12 \\
+\bottomrule\end{tabular}\end{table*}
+
+
+\begin{table*}[!tp]
+\caption{Scheduling and row sorting at \(P=32\). Post-A is cumulative. The group metric is the median of per-repeat maximum active times. Correlation uses log-transformed pair estimates and visits.}\label{tab:factor}\centering\scriptsize
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Snapshot & Method & Build (ms) & Post-A (ms) & Buffer slots & Group max (ms) & Correlation \\\midrule
+Stress80 & Contiguous & 129.23 & 33.54 & 953049 & 5.23 & 1.000 \\
+Stress80 & LPT only & 115.17 & 33.74 & 953049 & 3.37 & 1.000 \\
+Stress80 & Contiguous + sort & 111.61 & 15.09 & 953049 & 5.25 & 1.000 \\
+Stress80 & Approx-Index & 97.53 & 15.01 & 953049 & 3.48 & 1.000 \\
+Ultra80 & Contiguous & 158.22 & 49.98 & 951765 & 6.33 & 1.000 \\
+Ultra80 & LPT only & 135.27 & 49.80 & 951765 & 3.48 & 1.000 \\
+Ultra80 & Contiguous + sort & 141.52 & 31.51 & 951765 & 6.53 & 1.000 \\
+Ultra80 & Approx-Index & 117.58 & 31.13 & 951765 & 3.53 & 1.000 \\
+Hetero120 & Contiguous & 273.86 & 117.78 & 3001320 & 5.10 & 1.000 \\
+Hetero120 & LPT only & 257.05 & 117.50 & 3001320 & 2.74 & 1.000 \\
+Hetero120 & Contiguous + sort & 187.76 & 24.26 & 3001320 & 5.39 & 1.000 \\
+Hetero120 & Approx-Index & 168.09 & 24.55 & 3001320 & 3.08 & 1.000 \\
+Corr120 & Contiguous & 1753.40 & 587.35 & 3734040 & 46.72 & 0.840 \\
+Corr120 & LPT only & 1221.16 & 581.24 & 3734040 & 17.95 & 0.917 \\
+Corr120 & Contiguous + sort & 1482.35 & 302.76 & 3734040 & 46.96 & 0.840 \\
+Corr120 & Approx-Index & 939.70 & 288.57 & 3734040 & 18.21 & 0.917 \\
+\bottomrule\end{tabular}\end{table*}
+
+
+\begin{table*}[!tp]
+\caption{Independent HiGHS certificates at \(P=32\). The two formulations use 10-second limits. Each accepted certificate agrees with the dense grid.}\label{tab:cert}\centering\scriptsize
+\begin{tabular}{@{}lr@{}}\toprule
+Snapshot & Certified budget pairs \\\midrule
+Corr120-B & 48 \\
+Hetero120-B & 48 \\
+\bottomrule\end{tabular}\end{table*}

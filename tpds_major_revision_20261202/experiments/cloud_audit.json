@@ -1,0 +1,447 @@
+{
+  "archive_records": 1675,
+  "planned_records": 1675,
+  "worker_errors": 0,
+  "misdispatches": 0,
+  "feasibility_violations": 0,
+  "checked_plans": 438240,
+  "ultra80_exact_repeats": 5,
+  "ultra80_exact_points": 1024,
+  "guards": 45,
+  "reference_sha256": "25e4ead79812f4ac38a8ea02a28c9a73bea3f31e81c732cc9893a37882187456",
+  "platform_scaling": [
+    {
+      "platform": "cloud",
+      "instance": "stress80",
+      "threads": 1,
+      "median_ms": 909.1191050001726,
+      "q1_ms": 908.4569749993534,
+      "q3_ms": 909.4773840006383,
+      "speedup": 1.0
+    },
+    {
+      "platform": "cloud",
+      "instance": "stress80",
+      "threads": 2,
+      "median_ms": 487.6141610002378,
+      "q1_ms": 487.5677190002534,
+      "q3_ms": 488.939314000163,
+      "speedup": 1.864423098655105
+    },
+    {
+      "platform": "cloud",
+      "instance": "stress80",
+      "threads": 4,
+      "median_ms": 277.0157200002359,
+      "q1_ms": 276.8529330005549,
+      "q3_ms": 277.4227970003267,
+      "speedup": 3.281832182662408
+    },
+    {
+      "platform": "cloud",
+      "instance": "stress80",
+      "threads": 8,
+      "median_ms": 171.55722999996215,
+      "q1_ms": 171.0373289997733,
+      "q3_ms": 171.5620629993282,
+      "speedup": 5.299217672145751
+    },
+    {
+      "platform": "cloud",
+      "instance": "stress80",
+      "threads": 16,
+      "median_ms": 121.44294700010505,
+      "q1_ms": 121.29977899985533,
+      "q3_ms": 121.66421700021601,
+      "speedup": 7.485976974845531
+    },
+    {
+      "platform": "cloud",
+      "instance": "stress80",
+      "threads": 32,
+      "median_ms": 97.52911000032327,
+      "q1_ms": 96.96036700006516,
+      "q3_ms": 97.75306299980002,
+      "speedup": 9.32151544289863
+    },
+    {
+      "platform": "cloud",
+      "instance": "stress80",
+      "threads": 64,
+      "median_ms": 102.26107100061199,
+      "q1_ms": 102.20780700001342,
+      "q3_ms": 102.36287099996844,
+      "speedup": 8.890177817468114
+    },
+    {
+      "platform": "cloud",
+      "instance": "ultra",
+      "threads": 1,
+      "median_ms": 982.3035749996052,
+      "q1_ms": 982.2982550003871,
+      "q3_ms": 982.4115270002949,
+      "speedup": 1.0
+    },
+    {
+      "platform": "cloud",
+      "instance": "ultra",
+      "threads": 2,
+      "median_ms": 531.2068450002698,
+      "q1_ms": 530.9125129997483,
+      "q3_ms": 531.5943479999987,
+      "speedup": 1.849192238852092
+    },
+    {
+      "platform": "cloud",
+      "instance": "ultra",
+      "threads": 4,
+      "median_ms": 305.082408999624,
+      "q1_ms": 303.8708650001354,
+      "q3_ms": 305.12385800011543,
+      "speedup": 3.2197974908504663
+    },
+    {
+      "platform": "cloud",
+      "instance": "ultra",
+      "threads": 8,
+      "median_ms": 193.5774820003644,
+      "q1_ms": 193.2060310000452,
+      "q3_ms": 194.6529910001118,
+      "speedup": 5.074472324202234
+    },
+    {
+      "platform": "cloud",
+      "instance": "ultra",
+      "threads": 16,
+      "median_ms": 142.35078399997292,
+      "q1_ms": 141.84698600001866,
+      "q3_ms": 142.6248329998998,
+      "speedup": 6.900584228603842
+    },
+    {
+      "platform": "cloud",
+      "instance": "ultra",
+      "threads": 32,
+      "median_ms": 117.58350499985681,
+      "q1_ms": 117.32511399986834,
+      "q3_ms": 117.87985499995557,
+      "speedup": 8.354093331380124
+    },
+    {
+      "platform": "cloud",
+      "instance": "ultra",
+      "threads": 64,
+      "median_ms": 123.70975000067119,
+      "q1_ms": 122.6876339997034,
+      "q3_ms": 123.90542699995422,
+      "speedup": 7.940389298291167
+    },
+    {
+      "platform": "cloud",
+      "instance": "hetero",
+      "threads": 1,
+      "median_ms": 1029.4177800005855,
+      "q1_ms": 1028.9662059994953,
+      "q3_ms": 1030.1481920005244,
+      "speedup": 1.0
+    },
+    {
+      "platform": "cloud",
+      "instance": "hetero",
+      "threads": 2,
+      "median_ms": 569.986410000638,
+      "q1_ms": 565.9239159995195,
+      "q3_ms": 570.747780999227,
+      "speedup": 1.8060391650380458
+    },
+    {
+      "platform": "cloud",
+      "instance": "hetero",
+      "threads": 4,
+      "median_ms": 337.2299840002597,
+      "q1_ms": 336.7046849998587,
+      "q3_ms": 338.7338259999524,
+      "speedup": 3.052568955433668
+    },
+    {
+      "platform": "cloud",
+      "instance": "hetero",
+      "threads": 8,
+      "median_ms": 225.11116599980596,
+      "q1_ms": 224.7181590000764,
+      "q3_ms": 226.40450099970622,
+      "speedup": 4.572930780348198
+    },
+    {
+      "platform": "cloud",
+      "instance": "hetero",
+      "threads": 16,
+      "median_ms": 180.5883619999804,
+      "q1_ms": 180.1058599994576,
+      "q3_ms": 181.35287999939464,
+      "speedup": 5.700355042816642
+    },
+    {
+      "platform": "cloud",
+      "instance": "hetero",
+      "threads": 32,
+      "median_ms": 168.093172999761,
+      "q1_ms": 167.33586400005152,
+      "q3_ms": 168.89685999922222,
+      "speedup": 6.124090357923395
+    },
+    {
+      "platform": "cloud",
+      "instance": "hetero",
+      "threads": 64,
+      "median_ms": 176.71075699945504,
+      "q1_ms": 175.28628799936996,
+      "q3_ms": 176.78538099971774,
+      "speedup": 5.825439251577424
+    },
+    {
+      "platform": "cloud",
+      "instance": "corr",
+      "threads": 1,
+      "median_ms": 13331.457053000122,
+      "q1_ms": 13317.687994999687,
+      "q3_ms": 13344.084572999236,
+      "speedup": 1.0
+    },
+    {
+      "platform": "cloud",
+      "instance": "corr",
+      "threads": 2,
+      "median_ms": 6937.633509999614,
+      "q1_ms": 6932.790051000666,
+      "q3_ms": 6938.633988999754,
+      "speedup": 1.9216144862343505
+    },
+    {
+      "platform": "cloud",
+      "instance": "corr",
+      "threads": 4,
+      "median_ms": 3749.2465250006717,
+      "q1_ms": 3741.10766099966,
+      "q3_ms": 3755.6161050006267,
+      "speedup": 3.555769663078566
+    },
+    {
+      "platform": "cloud",
+      "instance": "corr",
+      "threads": 8,
+      "median_ms": 2149.1488820001905,
+      "q1_ms": 2142.6893179996114,
+      "q3_ms": 2152.6923749997877,
+      "speedup": 6.20313332624619
+    },
+    {
+      "platform": "cloud",
+      "instance": "corr",
+      "threads": 16,
+      "median_ms": 1343.3354070002679,
+      "q1_ms": 1341.3549810002223,
+      "q3_ms": 1343.7828860005538,
+      "speedup": 9.92414625828251
+    },
+    {
+      "platform": "cloud",
+      "instance": "corr",
+      "threads": 32,
+      "median_ms": 939.7007640000083,
+      "q1_ms": 932.7755510003044,
+      "q3_ms": 940.6540190002488,
+      "speedup": 14.186917329142455
+    },
+    {
+      "platform": "cloud",
+      "instance": "corr",
+      "threads": 64,
+      "median_ms": 946.8056019995856,
+      "q1_ms": 941.4126569990913,
+      "q3_ms": 950.6497230013338,
+      "speedup": 14.080458570212343
+    },
+    {
+      "platform": "desktop",
+      "instance": "stress80",
+      "threads": 1,
+      "median_ms": 947.6153000723571,
+      "q1_ms": 939.3110999371856,
+      "q3_ms": 959.0950000565499,
+      "speedup": 1.0
+    },
+    {
+      "platform": "desktop",
+      "instance": "stress80",
+      "threads": 2,
+      "median_ms": 545.5489000305533,
+      "q1_ms": 543.2192999869585,
+      "q3_ms": 547.3042000085115,
+      "speedup": 1.7369942456474317
+    },
+    {
+      "platform": "desktop",
+      "instance": "stress80",
+      "threads": 4,
+      "median_ms": 353.4460999071598,
+      "q1_ms": 352.8683001641184,
+      "q3_ms": 359.17690000496805,
+      "speedup": 2.68107442781592
+    },
+    {
+      "platform": "desktop",
+      "instance": "stress80",
+      "threads": 6,
+      "median_ms": 295.15579994767904,
+      "q1_ms": 292.3618999775499,
+      "q3_ms": 297.9304001200944,
+      "speedup": 3.210559644229714
+    },
+    {
+      "platform": "desktop",
+      "instance": "stress80",
+      "threads": 12,
+      "median_ms": 269.27529997192323,
+      "q1_ms": 267.3715001437813,
+      "q3_ms": 270.45960002578795,
+      "speedup": 3.5191319076467944
+    },
+    {
+      "platform": "desktop",
+      "instance": "ultra",
+      "threads": 1,
+      "median_ms": 1009.7040000837296,
+      "q1_ms": 1007.5247997883707,
+      "q3_ms": 1013.645299943164,
+      "speedup": 1.0
+    },
+    {
+      "platform": "desktop",
+      "instance": "ultra",
+      "threads": 2,
+      "median_ms": 572.825999930501,
+      "q1_ms": 567.5941999070346,
+      "q3_ms": 574.682799866423,
+      "speedup": 1.7626713874828195
+    },
+    {
+      "platform": "desktop",
+      "instance": "ultra",
+      "threads": 4,
+      "median_ms": 370.97440008074045,
+      "q1_ms": 368.67680004797876,
+      "q3_ms": 378.5695999395102,
+      "speedup": 2.7217619325322
+    },
+    {
+      "platform": "desktop",
+      "instance": "ultra",
+      "threads": 6,
+      "median_ms": 311.5763000678271,
+      "q1_ms": 311.0523000359535,
+      "q3_ms": 320.25670004077256,
+      "speedup": 3.240631588037752
+    },
+    {
+      "platform": "desktop",
+      "instance": "ultra",
+      "threads": 12,
+      "median_ms": 304.6319999266416,
+      "q1_ms": 300.87550007738173,
+      "q3_ms": 309.4656001776457,
+      "speedup": 3.314504058427468
+    },
+    {
+      "platform": "desktop",
+      "instance": "hetero",
+      "threads": 1,
+      "median_ms": 1068.734799977392,
+      "q1_ms": 1057.8974999953061,
+      "q3_ms": 1069.7039999067783,
+      "speedup": 1.0
+    },
+    {
+      "platform": "desktop",
+      "instance": "hetero",
+      "threads": 2,
+      "median_ms": 644.0541001502424,
+      "q1_ms": 635.6303000357002,
+      "q3_ms": 644.7697000112385,
+      "speedup": 1.659386687745768
+    },
+    {
+      "platform": "desktop",
+      "instance": "hetero",
+      "threads": 4,
+      "median_ms": 445.6847000401467,
+      "q1_ms": 438.42849996872246,
+      "q3_ms": 451.4412998687476,
+      "speedup": 2.397961608018228
+    },
+    {
+      "platform": "desktop",
+      "instance": "hetero",
+      "threads": 6,
+      "median_ms": 389.4758999813348,
+      "q1_ms": 378.72040015645325,
+      "q3_ms": 390.8955999650061,
+      "speedup": 2.744033199560255
+    },
+    {
+      "platform": "desktop",
+      "instance": "hetero",
+      "threads": 12,
+      "median_ms": 374.01930009946227,
+      "q1_ms": 372.3575999028981,
+      "q3_ms": 374.7507999651134,
+      "speedup": 2.85743222259703
+    },
+    {
+      "platform": "desktop",
+      "instance": "corr",
+      "threads": 1,
+      "median_ms": 13228.379900101572,
+      "q1_ms": 13160.064100055024,
+      "q3_ms": 13268.531100125983,
+      "speedup": 1.0
+    },
+    {
+      "platform": "desktop",
+      "instance": "corr",
+      "threads": 2,
+      "median_ms": 6990.6492999289185,
+      "q1_ms": 6954.637400107458,
+      "q3_ms": 7008.872900158167,
+      "speedup": 1.8922963136251276
+    },
+    {
+      "platform": "desktop",
+      "instance": "corr",
+      "threads": 4,
+      "median_ms": 4310.741199878976,
+      "q1_ms": 4259.140399983153,
+      "q3_ms": 4323.06670001708,
+      "speedup": 3.0687019439888807
+    },
+    {
+      "platform": "desktop",
+      "instance": "corr",
+      "threads": 6,
+      "median_ms": 3520.3052000142634,
+      "q1_ms": 3386.6231001447886,
+      "q3_ms": 3672.2742000129074,
+      "speedup": 3.757736658755603
+    },
+    {
+      "platform": "desktop",
+      "instance": "corr",
+      "threads": 12,
+      "median_ms": 3369.1738001070917,
+      "q1_ms": 3328.5016999579966,
+      "q3_ms": 3398.9599000196904,
+      "speedup": 3.9262978655719984
+    }
+  ],
+  "passed": true
+}

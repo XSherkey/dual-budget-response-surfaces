@@ -1,0 +1,1189 @@
+{
+  "kind": "gang",
+  "groups": [
+    {
+      "id": "c000",
+      "capacity": 46,
+      "modes": [
+        {
+          "slots": 11,
+          "cost": 5,
+          "utility": 21,
+          "members": [
+            "cluster000/mode0/worker000",
+            "cluster000/mode0/worker001",
+            "cluster000/mode0/worker002",
+            "cluster000/mode0/worker003",
+            "cluster000/mode0/worker004",
+            "cluster000/mode0/worker005",
+            "cluster000/mode0/worker006",
+            "cluster000/mode0/worker007",
+            "cluster000/mode0/worker008",
+            "cluster000/mode0/worker009",
+            "cluster000/mode0/worker010"
+          ]
+        },
+        {
+          "slots": 46,
+          "cost": 22,
+          "utility": 486,
+          "members": [
+            "cluster000/mode1/worker000",
+            "cluster000/mode1/worker001",
+            "cluster000/mode1/worker002",
+            "cluster000/mode1/worker003",
+            "cluster000/mode1/worker004",
+            "cluster000/mode1/worker005",
+            "cluster000/mode1/worker006",
+            "cluster000/mode1/worker007",
+            "cluster000/mode1/worker008",
+            "cluster000/mode1/worker009",
+            "cluster000/mode1/worker010",
+            "cluster000/mode1/worker011",
+            "cluster000/mode1/worker012",
+            "cluster000/mode1/worker013",
+            "cluster000/mode1/worker014",
+            "cluster000/mode1/worker015",
+            "cluster000/mode1/worker016",
+            "cluster000/mode1/worker017",
+            "cluster000/mode1/worker018",
+            "cluster000/mode1/worker019",
+            "cluster000/mode1/worker020",
+            "cluster000/mode1/worker021",
+            "cluster000/mode1/worker022",
+            "cluster000/mode1/worker023",
+            "cluster000/mode1/worker024",
+            "cluster000/mode1/worker025",
+            "cluster000/mode1/worker026",
+            "cluster000/mode1/worker027",
+            "cluster000/mode1/worker028",
+            "cluster000/mode1/worker029",
+            "cluster000/mode1/worker030",
+            "cluster000/mode1/worker031",
+            "cluster000/mode1/worker032",
+            "cluster000/mode1/worker033",
+            "cluster000/mode1/worker034",
+            "cluster000/mode1/worker035",
+            "cluster000/mode1/worker036",
+            "cluster000/mode1/worker037",
+            "cluster000/mode1/worker038",
+            "cluster000/mode1/worker039",
+            "cluster000/mode1/worker040",
+            "cluster000/mode1/worker041",
+            "cluster000/mode1/worker042",
+            "cluster000/mode1/worker043",
+            "cluster000/mode1/worker044",
+            "cluster000/mode1/worker045"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c001",
+      "capacity": 44,
+      "modes": [
+        {
+          "slots": 11,
+          "cost": 6,
+          "utility": 18,
+          "members": [
+            "cluster001/mode0/worker000",
+            "cluster001/mode0/worker001",
+            "cluster001/mode0/worker002",
+            "cluster001/mode0/worker003",
+            "cluster001/mode0/worker004",
+            "cluster001/mode0/worker005",
+            "cluster001/mode0/worker006",
+            "cluster001/mode0/worker007",
+            "cluster001/mode0/worker008",
+            "cluster001/mode0/worker009",
+            "cluster001/mode0/worker010"
+          ]
+        },
+        {
+          "slots": 44,
+          "cost": 25,
+          "utility": 471,
+          "members": [
+            "cluster001/mode1/worker000",
+            "cluster001/mode1/worker001",
+            "cluster001/mode1/worker002",
+            "cluster001/mode1/worker003",
+            "cluster001/mode1/worker004",
+            "cluster001/mode1/worker005",
+            "cluster001/mode1/worker006",
+            "cluster001/mode1/worker007",
+            "cluster001/mode1/worker008",
+            "cluster001/mode1/worker009",
+            "cluster001/mode1/worker010",
+            "cluster001/mode1/worker011",
+            "cluster001/mode1/worker012",
+            "cluster001/mode1/worker013",
+            "cluster001/mode1/worker014",
+            "cluster001/mode1/worker015",
+            "cluster001/mode1/worker016",
+            "cluster001/mode1/worker017",
+            "cluster001/mode1/worker018",
+            "cluster001/mode1/worker019",
+            "cluster001/mode1/worker020",
+            "cluster001/mode1/worker021",
+            "cluster001/mode1/worker022",
+            "cluster001/mode1/worker023",
+            "cluster001/mode1/worker024",
+            "cluster001/mode1/worker025",
+            "cluster001/mode1/worker026",
+            "cluster001/mode1/worker027",
+            "cluster001/mode1/worker028",
+            "cluster001/mode1/worker029",
+            "cluster001/mode1/worker030",
+            "cluster001/mode1/worker031",
+            "cluster001/mode1/worker032",
+            "cluster001/mode1/worker033",
+            "cluster001/mode1/worker034",
+            "cluster001/mode1/worker035",
+            "cluster001/mode1/worker036",
+            "cluster001/mode1/worker037",
+            "cluster001/mode1/worker038",
+            "cluster001/mode1/worker039",
+            "cluster001/mode1/worker040",
+            "cluster001/mode1/worker041",
+            "cluster001/mode1/worker042",
+            "cluster001/mode1/worker043"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "capacity": 42,
+      "modes": [
+        {
+          "slots": 10,
+          "cost": 7,
+          "utility": 14,
+          "members": [
+            "cluster002/mode0/worker000",
+            "cluster002/mode0/worker001",
+            "cluster002/mode0/worker002",
+            "cluster002/mode0/worker003",
+            "cluster002/mode0/worker004",
+            "cluster002/mode0/worker005",
+            "cluster002/mode0/worker006",
+            "cluster002/mode0/worker007",
+            "cluster002/mode0/worker008",
+            "cluster002/mode0/worker009"
+          ]
+        },
+        {
+          "slots": 42,
+          "cost": 28,
+          "utility": 443,
+          "members": [
+            "cluster002/mode1/worker000",
+            "cluster002/mode1/worker001",
+            "cluster002/mode1/worker002",
+            "cluster002/mode1/worker003",
+            "cluster002/mode1/worker004",
+            "cluster002/mode1/worker005",
+            "cluster002/mode1/worker006",
+            "cluster002/mode1/worker007",
+            "cluster002/mode1/worker008",
+            "cluster002/mode1/worker009",
+            "cluster002/mode1/worker010",
+            "cluster002/mode1/worker011",
+            "cluster002/mode1/worker012",
+            "cluster002/mode1/worker013",
+            "cluster002/mode1/worker014",
+            "cluster002/mode1/worker015",
+            "cluster002/mode1/worker016",
+            "cluster002/mode1/worker017",
+            "cluster002/mode1/worker018",
+            "cluster002/mode1/worker019",
+            "cluster002/mode1/worker020",
+            "cluster002/mode1/worker021",
+            "cluster002/mode1/worker022",
+            "cluster002/mode1/worker023",
+            "cluster002/mode1/worker024",
+            "cluster002/mode1/worker025",
+            "cluster002/mode1/worker026",
+            "cluster002/mode1/worker027",
+            "cluster002/mode1/worker028",
+            "cluster002/mode1/worker029",
+            "cluster002/mode1/worker030",
+            "cluster002/mode1/worker031",
+            "cluster002/mode1/worker032",
+            "cluster002/mode1/worker033",
+            "cluster002/mode1/worker034",
+            "cluster002/mode1/worker035",
+            "cluster002/mode1/worker036",
+            "cluster002/mode1/worker037",
+            "cluster002/mode1/worker038",
+            "cluster002/mode1/worker039",
+            "cluster002/mode1/worker040",
+            "cluster002/mode1/worker041"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "capacity": 18,
+      "modes": [
+        {
+          "slots": 4,
+          "cost": 20,
+          "utility": 17,
+          "members": [
+            "cluster003/mode0/worker000",
+            "cluster003/mode0/worker001",
+            "cluster003/mode0/worker002",
+            "cluster003/mode0/worker003"
+          ]
+        },
+        {
+          "slots": 18,
+          "cost": 80,
+          "utility": 499,
+          "members": [
+            "cluster003/mode1/worker000",
+            "cluster003/mode1/worker001",
+            "cluster003/mode1/worker002",
+            "cluster003/mode1/worker003",
+            "cluster003/mode1/worker004",
+            "cluster003/mode1/worker005",
+            "cluster003/mode1/worker006",
+            "cluster003/mode1/worker007",
+            "cluster003/mode1/worker008",
+            "cluster003/mode1/worker009",
+            "cluster003/mode1/worker010",
+            "cluster003/mode1/worker011",
+            "cluster003/mode1/worker012",
+            "cluster003/mode1/worker013",
+            "cluster003/mode1/worker014",
+            "cluster003/mode1/worker015",
+            "cluster003/mode1/worker016",
+            "cluster003/mode1/worker017"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c004",
+      "capacity": 21,
+      "modes": [
+        {
+          "slots": 5,
+          "cost": 19,
+          "utility": 21,
+          "members": [
+            "cluster004/mode0/worker000",
+            "cluster004/mode0/worker001",
+            "cluster004/mode0/worker002",
+            "cluster004/mode0/worker003",
+            "cluster004/mode0/worker004"
+          ]
+        },
+        {
+          "slots": 21,
+          "cost": 76,
+          "utility": 466,
+          "members": [
+            "cluster004/mode1/worker000",
+            "cluster004/mode1/worker001",
+            "cluster004/mode1/worker002",
+            "cluster004/mode1/worker003",
+            "cluster004/mode1/worker004",
+            "cluster004/mode1/worker005",
+            "cluster004/mode1/worker006",
+            "cluster004/mode1/worker007",
+            "cluster004/mode1/worker008",
+            "cluster004/mode1/worker009",
+            "cluster004/mode1/worker010",
+            "cluster004/mode1/worker011",
+            "cluster004/mode1/worker012",
+            "cluster004/mode1/worker013",
+            "cluster004/mode1/worker014",
+            "cluster004/mode1/worker015",
+            "cluster004/mode1/worker016",
+            "cluster004/mode1/worker017",
+            "cluster004/mode1/worker018",
+            "cluster004/mode1/worker019",
+            "cluster004/mode1/worker020"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c005",
+      "capacity": 24,
+      "modes": [
+        {
+          "slots": 6,
+          "cost": 18,
+          "utility": 22,
+          "members": [
+            "cluster005/mode0/worker000",
+            "cluster005/mode0/worker001",
+            "cluster005/mode0/worker002",
+            "cluster005/mode0/worker003",
+            "cluster005/mode0/worker004",
+            "cluster005/mode0/worker005"
+          ]
+        },
+        {
+          "slots": 24,
+          "cost": 72,
+          "utility": 447,
+          "members": [
+            "cluster005/mode1/worker000",
+            "cluster005/mode1/worker001",
+            "cluster005/mode1/worker002",
+            "cluster005/mode1/worker003",
+            "cluster005/mode1/worker004",
+            "cluster005/mode1/worker005",
+            "cluster005/mode1/worker006",
+            "cluster005/mode1/worker007",
+            "cluster005/mode1/worker008",
+            "cluster005/mode1/worker009",
+            "cluster005/mode1/worker010",
+            "cluster005/mode1/worker011",
+            "cluster005/mode1/worker012",
+            "cluster005/mode1/worker013",
+            "cluster005/mode1/worker014",
+            "cluster005/mode1/worker015",
+            "cluster005/mode1/worker016",
+            "cluster005/mode1/worker017",
+            "cluster005/mode1/worker018",
+            "cluster005/mode1/worker019",
+            "cluster005/mode1/worker020",
+            "cluster005/mode1/worker021",
+            "cluster005/mode1/worker022",
+            "cluster005/mode1/worker023"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c006",
+      "capacity": 2,
+      "modes": [
+        {
+          "slots": 1,
+          "cost": 2,
+          "utility": 3,
+          "members": [
+            "cluster006/mode0/worker000"
+          ]
+        },
+        {
+          "slots": 2,
+          "cost": 4,
+          "utility": 4,
+          "members": [
+            "cluster006/mode1/worker000",
+            "cluster006/mode1/worker001"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c007",
+      "capacity": 4,
+      "modes": [
+        {
+          "slots": 2,
+          "cost": 2,
+          "utility": 2,
+          "members": [
+            "cluster007/mode0/worker000",
+            "cluster007/mode0/worker001"
+          ]
+        },
+        {
+          "slots": 4,
+          "cost": 4,
+          "utility": 3,
+          "members": [
+            "cluster007/mode1/worker000",
+            "cluster007/mode1/worker001",
+            "cluster007/mode1/worker002",
+            "cluster007/mode1/worker003"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c008",
+      "capacity": 2,
+      "modes": [
+        {
+          "slots": 1,
+          "cost": 1,
+          "utility": 3,
+          "members": [
+            "cluster008/mode0/worker000"
+          ]
+        },
+        {
+          "slots": 2,
+          "cost": 2,
+          "utility": 4,
+          "members": [
+            "cluster008/mode1/worker000",
+            "cluster008/mode1/worker001"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c009",
+      "capacity": 2,
+      "modes": [
+        {
+          "slots": 1,
+          "cost": 3,
+          "utility": 2,
+          "members": [
+            "cluster009/mode0/worker000"
+          ]
+        },
+        {
+          "slots": 2,
+          "cost": 6,
+          "utility": 3,
+          "members": [
+            "cluster009/mode1/worker000",
+            "cluster009/mode1/worker001"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c010",
+      "capacity": 4,
+      "modes": [
+        {
+          "slots": 2,
+          "cost": 2,
+          "utility": 2,
+          "members": [
+            "cluster010/mode0/worker000",
+            "cluster010/mode0/worker001"
+          ]
+        },
+        {
+          "slots": 4,
+          "cost": 4,
+          "utility": 3,
+          "members": [
+            "cluster010/mode1/worker000",
+            "cluster010/mode1/worker001",
+            "cluster010/mode1/worker002",
+            "cluster010/mode1/worker003"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c011",
+      "capacity": 2,
+      "modes": [
+        {
+          "slots": 1,
+          "cost": 1,
+          "utility": 1,
+          "members": [
+            "cluster011/mode0/worker000"
+          ]
+        },
+        {
+          "slots": 2,
+          "cost": 2,
+          "utility": 2,
+          "members": [
+            "cluster011/mode1/worker000",
+            "cluster011/mode1/worker001"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c012",
+      "capacity": 2,
+      "modes": [
+        {
+          "slots": 1,
+          "cost": 1,
+          "utility": 3,
+          "members": [
+            "cluster012/mode0/worker000"
+          ]
+        },
+        {
+          "slots": 2,
+          "cost": 2,
+          "utility": 4,
+          "members": [
+            "cluster012/mode1/worker000",
+            "cluster012/mode1/worker001"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c013",
+      "capacity": 2,
+      "modes": [
+        {
+          "slots": 1,
+          "cost": 3,
+          "utility": 2,
+          "members": [
+            "cluster013/mode0/worker000"
+          ]
+        },
+        {
+          "slots": 2,
+          "cost": 6,
+          "utility": 3,
+          "members": [
+            "cluster013/mode1/worker000",
+            "cluster013/mode1/worker001"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c014",
+      "capacity": 2,
+      "modes": [
+        {
+          "slots": 1,
+          "cost": 3,
+          "utility": 3,
+          "members": [
+            "cluster014/mode0/worker000"
+          ]
+        },
+        {
+          "slots": 2,
+          "cost": 6,
+          "utility": 4,
+          "members": [
+            "cluster014/mode1/worker000",
+            "cluster014/mode1/worker001"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c015",
+      "capacity": 4,
+      "modes": [
+        {
+          "slots": 2,
+          "cost": 1,
+          "utility": 2,
+          "members": [
+            "cluster015/mode0/worker000",
+            "cluster015/mode0/worker001"
+          ]
+        },
+        {
+          "slots": 4,
+          "cost": 2,
+          "utility": 3,
+          "members": [
+            "cluster015/mode1/worker000",
+            "cluster015/mode1/worker001",
+            "cluster015/mode1/worker002",
+            "cluster015/mode1/worker003"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c016",
+      "capacity": 2,
+      "modes": [
+        {
+          "slots": 1,
+          "cost": 2,
+          "utility": 3,
+          "members": [
+            "cluster016/mode0/worker000"
+          ]
+        },
+        {
+          "slots": 2,
+          "cost": 4,
+          "utility": 4,
+          "members": [
+            "cluster016/mode1/worker000",
+            "cluster016/mode1/worker001"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c017",
+      "capacity": 2,
+      "modes": [
+        {
+          "slots": 1,
+          "cost": 1,
+          "utility": 2,
+          "members": [
+            "cluster017/mode0/worker000"
+          ]
+        },
+        {
+          "slots": 2,
+          "cost": 2,
+          "utility": 3,
+          "members": [
+            "cluster017/mode1/worker000",
+            "cluster017/mode1/worker001"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c018",
+      "capacity": 2,
+      "modes": [
+        {
+          "slots": 1,
+          "cost": 3,
+          "utility": 1,
+          "members": [
+            "cluster018/mode0/worker000"
+          ]
+        },
+        {
+          "slots": 2,
+          "cost": 6,
+          "utility": 2,
+          "members": [
+            "cluster018/mode1/worker000",
+            "cluster018/mode1/worker001"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c019",
+      "capacity": 4,
+      "modes": [
+        {
+          "slots": 2,
+          "cost": 2,
+          "utility": 3,
+          "members": [
+            "cluster019/mode0/worker000",
+            "cluster019/mode0/worker001"
+          ]
+        },
+        {
+          "slots": 4,
+          "cost": 4,
+          "utility": 4,
+          "members": [
+            "cluster019/mode1/worker000",
+            "cluster019/mode1/worker001",
+            "cluster019/mode1/worker002",
+            "cluster019/mode1/worker003"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c020",
+      "capacity": 2,
+      "modes": [
+        {
+          "slots": 1,
+          "cost": 2,
+          "utility": 2,
+          "members": [
+            "cluster020/mode0/worker000"
+          ]
+        },
+        {
+          "slots": 2,
+          "cost": 4,
+          "utility": 3,
+          "members": [
+            "cluster020/mode1/worker000",
+            "cluster020/mode1/worker001"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c021",
+      "capacity": 2,
+      "modes": [
+        {
+          "slots": 1,
+          "cost": 1,
+          "utility": 1,
+          "members": [
+            "cluster021/mode0/worker000"
+          ]
+        },
+        {
+          "slots": 2,
+          "cost": 2,
+          "utility": 2,
+          "members": [
+            "cluster021/mode1/worker000",
+            "cluster021/mode1/worker001"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c022",
+      "capacity": 4,
+      "modes": [
+        {
+          "slots": 2,
+          "cost": 2,
+          "utility": 1,
+          "members": [
+            "cluster022/mode0/worker000",
+            "cluster022/mode0/worker001"
+          ]
+        },
+        {
+          "slots": 4,
+          "cost": 4,
+          "utility": 2,
+          "members": [
+            "cluster022/mode1/worker000",
+            "cluster022/mode1/worker001",
+            "cluster022/mode1/worker002",
+            "cluster022/mode1/worker003"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c023",
+      "capacity": 2,
+      "modes": [
+        {
+          "slots": 1,
+          "cost": 2,
+          "utility": 2,
+          "members": [
+            "cluster023/mode0/worker000"
+          ]
+        },
+        {
+          "slots": 2,
+          "cost": 4,
+          "utility": 3,
+          "members": [
+            "cluster023/mode1/worker000",
+            "cluster023/mode1/worker001"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c024",
+      "capacity": 4,
+      "modes": [
+        {
+          "slots": 2,
+          "cost": 3,
+          "utility": 1,
+          "members": [
+            "cluster024/mode0/worker000",
+            "cluster024/mode0/worker001"
+          ]
+        },
+        {
+          "slots": 4,
+          "cost": 6,
+          "utility": 2,
+          "members": [
+            "cluster024/mode1/worker000",
+            "cluster024/mode1/worker001",
+            "cluster024/mode1/worker002",
+            "cluster024/mode1/worker003"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c025",
+      "capacity": 2,
+      "modes": [
+        {
+          "slots": 1,
+          "cost": 2,
+          "utility": 3,
+          "members": [
+            "cluster025/mode0/worker000"
+          ]
+        },
+        {
+          "slots": 2,
+          "cost": 4,
+          "utility": 4,
+          "members": [
+            "cluster025/mode1/worker000",
+            "cluster025/mode1/worker001"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c026",
+      "capacity": 4,
+      "modes": [
+        {
+          "slots": 2,
+          "cost": 2,
+          "utility": 2,
+          "members": [
+            "cluster026/mode0/worker000",
+            "cluster026/mode0/worker001"
+          ]
+        },
+        {
+          "slots": 4,
+          "cost": 4,
+          "utility": 3,
+          "members": [
+            "cluster026/mode1/worker000",
+            "cluster026/mode1/worker001",
+            "cluster026/mode1/worker002",
+            "cluster026/mode1/worker003"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c027",
+      "capacity": 2,
+      "modes": [
+        {
+          "slots": 1,
+          "cost": 3,
+          "utility": 3,
+          "members": [
+            "cluster027/mode0/worker000"
+          ]
+        },
+        {
+          "slots": 2,
+          "cost": 6,
+          "utility": 4,
+          "members": [
+            "cluster027/mode1/worker000",
+            "cluster027/mode1/worker001"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c028",
+      "capacity": 2,
+      "modes": [
+        {
+          "slots": 1,
+          "cost": 2,
+          "utility": 1,
+          "members": [
+            "cluster028/mode0/worker000"
+          ]
+        },
+        {
+          "slots": 2,
+          "cost": 4,
+          "utility": 2,
+          "members": [
+            "cluster028/mode1/worker000",
+            "cluster028/mode1/worker001"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c029",
+      "capacity": 2,
+      "modes": [
+        {
+          "slots": 1,
+          "cost": 1,
+          "utility": 2,
+          "members": [
+            "cluster029/mode0/worker000"
+          ]
+        },
+        {
+          "slots": 2,
+          "cost": 2,
+          "utility": 3,
+          "members": [
+            "cluster029/mode1/worker000",
+            "cluster029/mode1/worker001"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c030",
+      "capacity": 2,
+      "modes": [
+        {
+          "slots": 1,
+          "cost": 2,
+          "utility": 2,
+          "members": [
+            "cluster030/mode0/worker000"
+          ]
+        },
+        {
+          "slots": 2,
+          "cost": 4,
+          "utility": 3,
+          "members": [
+            "cluster030/mode1/worker000",
+            "cluster030/mode1/worker001"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c031",
+      "capacity": 4,
+      "modes": [
+        {
+          "slots": 2,
+          "cost": 2,
+          "utility": 1,
+          "members": [
+            "cluster031/mode0/worker000",
+            "cluster031/mode0/worker001"
+          ]
+        },
+        {
+          "slots": 4,
+          "cost": 4,
+          "utility": 2,
+          "members": [
+            "cluster031/mode1/worker000",
+            "cluster031/mode1/worker001",
+            "cluster031/mode1/worker002",
+            "cluster031/mode1/worker003"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c032",
+      "capacity": 4,
+      "modes": [
+        {
+          "slots": 2,
+          "cost": 1,
+          "utility": 2,
+          "members": [
+            "cluster032/mode0/worker000",
+            "cluster032/mode0/worker001"
+          ]
+        },
+        {
+          "slots": 4,
+          "cost": 2,
+          "utility": 3,
+          "members": [
+            "cluster032/mode1/worker000",
+            "cluster032/mode1/worker001",
+            "cluster032/mode1/worker002",
+            "cluster032/mode1/worker003"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c033",
+      "capacity": 4,
+      "modes": [
+        {
+          "slots": 2,
+          "cost": 1,
+          "utility": 3,
+          "members": [
+            "cluster033/mode0/worker000",
+            "cluster033/mode0/worker001"
+          ]
+        },
+        {
+          "slots": 4,
+          "cost": 2,
+          "utility": 4,
+          "members": [
+            "cluster033/mode1/worker000",
+            "cluster033/mode1/worker001",
+            "cluster033/mode1/worker002",
+            "cluster033/mode1/worker003"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c034",
+      "capacity": 4,
+      "modes": [
+        {
+          "slots": 2,
+          "cost": 3,
+          "utility": 1,
+          "members": [
+            "cluster034/mode0/worker000",
+            "cluster034/mode0/worker001"
+          ]
+        },
+        {
+          "slots": 4,
+          "cost": 6,
+          "utility": 2,
+          "members": [
+            "cluster034/mode1/worker000",
+            "cluster034/mode1/worker001",
+            "cluster034/mode1/worker002",
+            "cluster034/mode1/worker003"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c035",
+      "capacity": 4,
+      "modes": [
+        {
+          "slots": 2,
+          "cost": 3,
+          "utility": 3,
+          "members": [
+            "cluster035/mode0/worker000",
+            "cluster035/mode0/worker001"
+          ]
+        },
+        {
+          "slots": 4,
+          "cost": 6,
+          "utility": 4,
+          "members": [
+            "cluster035/mode1/worker000",
+            "cluster035/mode1/worker001",
+            "cluster035/mode1/worker002",
+            "cluster035/mode1/worker003"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c036",
+      "capacity": 2,
+      "modes": [
+        {
+          "slots": 1,
+          "cost": 2,
+          "utility": 2,
+          "members": [
+            "cluster036/mode0/worker000"
+          ]
+        },
+        {
+          "slots": 2,
+          "cost": 4,
+          "utility": 3,
+          "members": [
+            "cluster036/mode1/worker000",
+            "cluster036/mode1/worker001"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c037",
+      "capacity": 2,
+      "modes": [
+        {
+          "slots": 1,
+          "cost": 1,
+          "utility": 1,
+          "members": [
+            "cluster037/mode0/worker000"
+          ]
+        },
+        {
+          "slots": 2,
+          "cost": 2,
+          "utility": 2,
+          "members": [
+            "cluster037/mode1/worker000",
+            "cluster037/mode1/worker001"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c038",
+      "capacity": 4,
+      "modes": [
+        {
+          "slots": 2,
+          "cost": 3,
+          "utility": 2,
+          "members": [
+            "cluster038/mode0/worker000",
+            "cluster038/mode0/worker001"
+          ]
+        },
+        {
+          "slots": 4,
+          "cost": 6,
+          "utility": 3,
+          "members": [
+            "cluster038/mode1/worker000",
+            "cluster038/mode1/worker001",
+            "cluster038/mode1/worker002",
+            "cluster038/mode1/worker003"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c039",
+      "capacity": 2,
+      "modes": [
+        {
+          "slots": 1,
+          "cost": 1,
+          "utility": 2,
+          "members": [
+            "cluster039/mode0/worker000"
+          ]
+        },
+        {
+          "slots": 2,
+          "cost": 2,
+          "utility": 3,
+          "members": [
+            "cluster039/mode1/worker000",
+            "cluster039/mode1/worker001"
+          ]
+        }
+      ]
+    }
+  ],
+  "name": "six_large_complementary_gangs"
+}
