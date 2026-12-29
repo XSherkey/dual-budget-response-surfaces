@@ -1,8 +1,28 @@
-# Compiling Dual-Budget Response Surfaces for Fixed Multi-Cluster Scheduling Snapshots
+# Dual-budget response surfaces
+
+Choose the experiment by how the workload changes. Both versions return an executable allocation for a permit limit and a cost limit.
+
+| Workload | Entry point | Recorded measurements |
+| --- | --- | --- |
+| Changing task cohorts across epochs | [Dynamic admission · v2.0.0](dynamic-admission/README.md) | [32-core report](dynamic-admission/reference/REPORT.md) and [individual records](https://github.com/XSherkey/dual-budget-response-surfaces/releases/tag/v2.0.0) |
+| Queries on a fixed snapshot | [Original v1.0.0 tree](https://github.com/XSherkey/dual-budget-response-surfaces/tree/v1.0.0) and the instructions below | [Baseline and supplemental archives](https://github.com/XSherkey/dual-budget-response-surfaces/releases/tag/v1.0.0) |
+
+For **v2.0.0**, start with the following commands from the repository root. Verification uses the Python standard library.
+
+```sh
+cd dynamic-admission
+python verify.py
+```
+
+Use separate environments for the two versions. The root-level commands below reproduce the fixed-snapshot experiments. The dynamic experiments have their own requirements, inputs, tests and output directory.
+
+---
+
+## Compiling Dual-Budget Response Surfaces for Fixed Multi-Cluster Scheduling Snapshots
 
 This research artifact contains Exact-DP, Approx-Index, comparison methods, frozen benchmark inputs and queries, and the evidence behind the paper's tables. Each compiled query returns a feasible allocation witness under a permit limit and a cost limit.
 
-## Quick start
+### Quick start
 
 Verify the frozen source, input, query, and exact-reference checksums with Python 3.11 or later. This command uses only the standard library.
 
@@ -17,7 +37,7 @@ The frozen experiment code targets x86-64 Linux. The measured cloud environment 
 
 If Numba cannot find oneTBB after installation, add the virtual environment's lib directory to LD_LIBRARY_PATH before running the benchmark. Smoke checks exercise the actual merge tree and compare the interval and pointwise kernels against exhaustive objectives over the small test envelopes.
 
-## Code and data
+### Code and data
 
 - tpds_major_revision_20261202/exact_ablation.py contains exact local frontier construction and Exact-DP.
 - tpds_major_revision_20261202/parallel_index.py contains Approx-Index, row grouping, and dominance pruning.
@@ -28,7 +48,7 @@ If Numba cannot find oneTBB after installation, add the virtual environment's li
 
 The archive directories retain their original names so the frozen imports and protocol paths resolve. The benchmark source files in these directories are byte-for-byte copies.
 
-## Original measurements and offline audit
+### Original measurements and offline audit
 
 Extract both archives from the corresponding GitHub Release directly into this repository root. They contain paths such as incremental/records and tpds_major_revision_20261202/experiments.
 

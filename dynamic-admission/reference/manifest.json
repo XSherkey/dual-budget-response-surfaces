@@ -1,0 +1,28 @@
+{
+  "archive": "dynamic-admission-records-v2.0.0.tar.gz",
+  "files": {
+    "REPORT.md": "0cfc523d88f7b3721d8e0ea56b24d485ff451c7552bd2ac15a70e3b1f4eeedb5",
+    "attribution_nostop_cloud.csv": "17d4408019cc2768ac27ec4668b4b4336df251dcf8d9a7cf71098e397cdb3778",
+    "audit.json": "b24c0ecb7216291ab13d58bb477a78e8886666818210e77f27464d56074b5608",
+    "e2e_cloud.csv": "e7d90221123201aa93a3ab80aa98d309b0baa2f31c7b03c7887f629e832a4471",
+    "env_freeze.txt": "3a72062b57b4b376e0c60c7ae1dec6746daf0a4d04d0fe6859b003b8ef5b4a14",
+    "fptas_baseline_cloud.csv": "d39b3032a36ee07557ee924435e594980e62ccc727f94e54d7d5b91c0c8e1c35",
+    "host.json": "b402d3b16174e5928c42b6c01d02ace1c0ba94f11140d10535612d245d4cd039",
+    "identity.json": "6080d9f553ee23f1dcbd9a0381611be5bde51efca717918afc1cc78552187bb5",
+    "latency_cloud_us.csv": "a06c3a95604fd51e3d059a17c63b9a5f7f5e1530b343b089fa0d3821ca63cd6d",
+    "memory_cloud.csv": "4e39aeff3f43cc6050cbe1baff61e99a4472e0d406cbb4f8b78965c2f18556ce",
+    "oracle_linux.log": "92a9268c9662ce3c78be8277b2b88ce2610e2188f6a27b0dff8f2285ed06e87c",
+    "placement_1.json": "1f07a9d3ae6dcf53abe7d516fe0e761572ee97dc12bce950faabc08607eeac96",
+    "placement_16.json": "01c79bdcbb70db885182caf6c287a1a540cdf1bd7483426cea82758d7e9e8636",
+    "placement_32.json": "11ca0f87ad789aefa6c71e24a1e8611101f070296dfbee229222017279e5eb23",
+    "placement_4.json": "75f573b04684473329c2c7afc42b11caf669bdbcb5bcdcf715611b20b7e4adfd",
+    "scaling_cloud.csv": "75c7630db60967110c12fad2eedb83a04a55bafe2591db4789d46cb96c41a211",
+    "speedups_cloud.csv": "6ebbdea3f10dba51bbf03b3e0d36de3b079e7b64199546b45f9ae7e74b069b6a",
+    "updates_cloud.csv": "3bb2c68c46f079b547393de311cfa45cc340014878653db8a30320291e1abd98",
+    "wadc_ablation_cloud.csv": "3cab233bb20fb47e9726f183777e86fe8b4abee2646cb3580e8fd0f86fbe5b50"
+  },
+  "original_archive_sha256": "45f1ad741210d3f79682e7cd889d80776139193cab8dabe4696422c2f481f705",
+  "original_identity": "6d952a6341c0772f95a2495ed560540447cdd87e3282d70dae5f76f01cd67b81",
+  "recorded_bundle_sha256": "7655e936176942798adcb7221a190e9d05858edaa503959977669882c6d73759",
+  "sha256": "40cc38a4ce8419b0eadce3cf9146b2c95bced1a611a152e40009441545d07ee4"
+}

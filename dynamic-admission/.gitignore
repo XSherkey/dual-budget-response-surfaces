@@ -1,0 +1,7 @@
+.cloud_prep/
+results_cloud/
+figures/
+*.tar.gz
+.pytest_cache/
+*.nbc
+*.nbi

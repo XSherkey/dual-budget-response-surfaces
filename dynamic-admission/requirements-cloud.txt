@@ -1,0 +1,6 @@
+numba==0.65.1
+numpy==2.4.6
+psutil==7.2.2
+pytest==9.0.3
+tbb==2022.0.0
+llvmlite==0.47.0
